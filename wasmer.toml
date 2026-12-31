@@ -1,0 +1,23 @@
+# Local manifest for `wasmer run . --net` and for `wasmer deploy`.
+# On Wasmer Edge the same wiring is derived from `Staticfile` + `settings/config.toml`:
+# the folder named in the Staticfile is mounted at /public and Static Web Server
+# is started with `-w /settings/config.toml`.
+[package]
+name = "code-smith404/hyperblood-web"
+version = "0.1.0"
+description = "Official website for HyperBlood — a Hyprland-style Wayland compositor written in Blood."
+
+[dependencies]
+"wasmer/static-web-server" = "^1"
+
+[fs]
+"/public" = "dist"
+"/settings" = "settings"
+
+[[command]]
+name = "script"
+module = "wasmer/static-web-server:webserver"
+runner = "https://webc.org/runner/wasi"
+
+[command.annotations.wasi]
+main-args = ["-w", "/settings/config.toml"]

@@ -1,0 +1,158 @@
+# HyperBlood — official website
+
+Source of the official HyperBlood website: **Take Control of Your Wayland Experience.**
+
+HyperBlood is a Hyprland-style Wayland compositor written in [Blood](https://bloodlang.dev), built on wlroots 0.15.
+The compositor lives in [code-smith404/Hyperblood](https://github.com/code-smith404/Hyperblood); this repository
+holds only the website (the React + Vite source and the production build in `dist/` that Wasmer Edge serves).
+
+The site is a single static page: hero with a live layout preview, features, real compositor screenshots, the
+README-backed documentation index, default keymap, honest limits, build instructions with copy buttons, and a
+GitHub section. Everything is self-hosted — fonts, icons, screenshots and scripts — with no third-party requests.
+
+## Stack
+
+- [Vite](https://vite.dev) 8 + [React](https://react.dev) 19 + TypeScript
+- [Tailwind CSS](https://tailwindcss.com) v4 (tokens in `src/index.css`)
+- No runtime dependencies beyond React; no UI kit, no icon package (the icons are inline SVG)
+- Fonts bundled locally: Inter, Space Grotesk, IBM Plex Mono (SIL Open Font License)
+
+## Develop
+
+Requires Node 20+ and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm build        # tsc --noEmit && vite build -> dist/
+pnpm preview      # serve dist/ locally on http://localhost:4173
+pnpm typecheck    # tsc --noEmit
+```
+
+The build uses a relative base (`base: './'`), so the same `dist/` works at a domain root, in a subfolder, or
+opened from a local static server.
+
+## Project layout
+
+```text
+index.html                 HTML shell: title, description, Open Graph / Twitter tags, JSON-LD, noscript fallback
+public/                    copied to dist/ as-is
+  screenshots/             real captures from the compositor (see "Content sources")
+  logo.webp, og-image.png, favicon.*, apple-touch-icon.png, robots.txt
+  404.html                 self-contained "page not found" page used by Static Web Server
+src/
+  content.ts               every fact, link, command, caption and the keymap on the page
+  index.css                Tailwind import, @font-face rules, theme tokens, a few component classes
+  App.tsx, main.tsx        page assembly
+  components/
+    Header.tsx             sticky nav, scroll-spy, mobile panel
+    Hero.tsx               headline, subtitle, CTAs, project facts
+    MockDesktop.tsx        interactive CSS preview of the master-stack / two-window / fullscreen layouts
+    Features.tsx           six capability cards + "How the two halves talk" flow
+    Showcase.tsx           accessible tab list over the real screenshots
+    Docs.tsx               README section links, default keymap, honest limits
+    Install.tsx            requirements, dependencies, numbered build/run blocks, headless recipe
+    CodeBlock.tsx          tiny shell highlighter + copy button (with execCommand fallback)
+    GitHubCta.tsx          repository links, issues, source ZIP
+    Footer.tsx             branding, project/docs links, license statement
+settings/config.toml       Static Web Server config used on Wasmer Edge and by `wasmer run .`
+Staticfile                 Wasmer Edge: tells the build which folder to serve (`root: dist`)
+wasmer.toml                package manifest for running locally with the Wasmer runtime
+app.yaml                   Wasmer Edge app definition (name, owner, CDN cache)
+dist/                      production build — committed on purpose, because Wasmer serves it straight from Git
+```
+
+## Content sources
+
+Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
+
+| On the page | Comes from |
+| --- | --- |
+| Features, keymap, limits, commands, requirements | [Hyperblood README](https://github.com/code-smith404/Hyperblood#readme) |
+| Documentation cards | Anchor links into that README |
+| Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720) |
+| Logo and `og-image.png` | `logo.webp` and `artifacts/layers-bars.png` in the Hyperblood repository |
+| GitHub links, issues, source ZIP, version facts | The public repository itself — no download counts, stars or testimonials |
+
+If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
+together with the source change.
+
+## Deploy to Wasmer Edge
+
+The site is set up for [Wasmer Edge](https://wasmer.io/products/edge). On deploy, Wasmer reads `Staticfile`
+(`root: dist`), mounts that folder at `/public`, places `settings/config.toml` at `/settings/config.toml`, and
+serves everything with [Static Web Server](https://wasmer.io/wasmer/static-web-server). `app.yaml` holds the app
+name (`hyperblood-web`), the owner (`code-smith404`) and enables the Edge CDN cache.
+
+**Build before every deploy.** There is no remote build step for static sites: Wasmer serves whatever `dist/`
+contains, so run the build first and commit the result.
+
+```bash
+pnpm install
+pnpm build
+```
+
+### First deploy and updates from your machine
+
+```bash
+curl -sSfL https://get.wasmer.io | sh     # installs the Wasmer CLI
+wasmer login                              # opens the browser for your Wasmer account
+wasmer deploy                             # run from the repository root; prints the live URL
+```
+
+`wasmer deploy` uploads the package (`code-smith404/hyperblood-web`), creates or updates the Edge app and prints
+its URL (`https://<app-name>.wasmer.app`, or `https://<app-name>-<owner>.wasmer.app` when the short name is
+already taken) and its dashboard link. If your Wasmer namespace is not `code-smith404`, either change `owner`
+and `name` in `app.yaml` and the package name in `wasmer.toml`, or override them for one deploy:
+
+```bash
+wasmer deploy --owner <your-wasmer-username> --app-name hyperblood-web --bump
+```
+
+`--bump` bumps the package patch version when the same version was already published.
+
+### Automatic deploys from GitHub
+
+Once the app exists, connect the repository so every push to `main` redeploys the site:
+
+1. Open <https://dashboard.wasmer.io>, select the `hyperblood-web` app, then **Settings → Git**.
+2. Click **Continue with GitHub** and install the Wasmer GitHub App on `code-smith404` with access to
+   `hyperblood-web`.
+3. Click **Connect** next to the repository, set the deployment branch to `main`, and **Save changes**.
+
+Because Wasmer serves the committed `dist/`, a source change only reaches the site after `pnpm build` is run
+and `dist/` is committed and pushed. `app.yaml` in the repository is applied on every Git deploy.
+
+### Caching
+
+`settings/config.toml` sets the final `Cache-Control` for each kind of file (last matching rule wins):
+
+| Files | Cache-Control | Why |
+| --- | --- | --- |
+| `/assets/*` (hashed JS, CSS, fonts) | `public, max-age=31536000, immutable` | Vite changes the file name on every build |
+| `/screenshots/*`, `/logo.webp`, icons, `og-image.png` | `public, max-age=86400` | names stay the same between deploys, so keep stale copies short |
+| everything else — HTML, `robots.txt`, 404 responses | `no-cache` | a new deploy is picked up on the next visit |
+
+If you later rename or replace an image and want the edge to forget it immediately, run `wasmer app cdn purge`
+after deploying, or give the file a new name.
+
+### Try the production build with the Wasmer runtime first
+
+`wasmer.toml` mirrors the Edge wiring so you can run `dist/` locally through the same server:
+
+```bash
+wasmer run . --net                  # http://localhost:8080, config from settings/config.toml
+```
+
+Without Wasmer, `pnpm preview` does the same job with Vite's preview server.
+
+### Site on the web
+
+- Production URL: `https://hyperblood-web.wasmer.app` (or the `-code-smith404`-suffixed URL printed by
+  `wasmer deploy` if the short name is taken). Replace this line with the exact URL once the first deploy is done.
+
+## License
+
+The HyperBlood repository does not include a license file yet, and neither does this website repository: the
+source is publicly available, but no license terms are granted. The logo, screenshots and brand name belong to
+the HyperBlood project.

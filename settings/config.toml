@@ -1,0 +1,64 @@
+# Static Web Server configuration for the HyperBlood site.
+# Reference: https://static-web-server.net/configuration/config-file/
+#
+# On Wasmer Edge the folder named in `Staticfile` (dist/) is mounted at /public
+# and this file is placed at /settings/config.toml, so `root` stays "/public".
+
+[general]
+
+#### Address & root dir
+host = "::"
+port = 8080
+root = "/public"
+
+#### Logging
+log-level = "error"
+
+#### Cache-Control by file type
+# Built-in Cache-Control by file type (slides under the [advanced] rules below,
+# which decide the final Cache-Control for every kind of file on this site).
+cache-control-headers = true
+
+#### Compression (brotli / gzip / zstd, whatever the client accepts)
+compression = true
+compression-static = true
+
+#### Error page (relative to root)
+page404 = "./404.html"
+
+#### No directory listings: this is a website, not a file server
+directory-listing = false
+
+#### /some-dir -> /some-dir/
+redirect-trailing-slash = true
+
+[advanced]
+
+# Rules are applied in order and the last matching one wins.
+#
+# Default: no long-lived caching for anything unhashed. This covers index.html,
+# the 404 page, robots.txt and any other response without a rule below, so a
+# new deploy is picked up on the next visit.
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Cache-Control = "no-cache"
+
+# Vite writes content-hashed file names into /assets, so they can be cached forever.
+[[advanced.headers]]
+source = "/assets/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# Screenshots, the logo and the icons keep their names between deploys, so they
+# get a day instead of the one-year default for images, which keeps stale
+# copies to a day at most.
+[[advanced.headers]]
+source = "/screenshots/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=86400"
+
+[[advanced.headers]]
+source = "/*.{webp,png,ico}"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=86400"

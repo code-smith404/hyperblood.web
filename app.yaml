@@ -1,0 +1,7 @@
+kind: wasmer.io/App.v0
+name: hyperblood-web
+owner: code-smith404
+package: .
+capabilities:
+  cdn_cache:
+    enabled: true

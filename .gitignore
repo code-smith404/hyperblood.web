@@ -1,0 +1,6 @@
+node_modules/
+*.local
+.DS_Store
+
+# dist/ is committed on purpose: Wasmer Edge serves the folder named in the
+# Staticfile (dist) straight from the repository, with no remote build step.
