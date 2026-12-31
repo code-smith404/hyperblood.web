@@ -102,16 +102,16 @@ export const shots = [
     label: 'Desktop',
     title: 'The default look',
     file: 'default-desktop.png',
-    alt: 'Three foot terminals tiled on a dark red wallpaper with a slim top bar: the focused master terminal on the left has a crimson border, two stacked terminals on the right have grey borders.',
+    alt: 'Three foot terminals tiled on a dark red wallpaper with a slim top bar: the focused master terminal on the left runs fastfetch and has a crimson border, the stack on the right lists the repository and shows git status with grey borders.',
     caption:
-      'The default look on a headless 1280×720 output: the focused terminal gets a 2 px #dc2626 border, the other two a #2f2f35 one, with 10 px gaps around the master-stack layout. The bar (waybar), wallpaper (swaybg) and themed foot are layer-shell and client add-ons.',
+      'The default look on a headless 1280×720 output: three plain foot shells started by the compositor — one running fastfetch (which reports WM hyprblood, terminal foot 1.13.1, display 1280x720) — with a 2 px #dc2626 focus border, #2f2f35 on the others and 10 px gaps. The bar (waybar) and wallpaper (swaybg) are layer-shell add-ons.',
   },
   {
     id: 'tiling',
     label: 'Bare defaults',
     title: 'No bar, no wallpaper, no title bars',
     file: 'headless-3-terminals.png',
-    alt: 'Three themed terminals tiled directly on a near-black backdrop with crimson and grey focus borders and no title bars.',
+    alt: 'Three foot terminals tiled directly on a near-black backdrop with crimson and grey focus borders and no title bars: fastfetch on the left, a repository listing top right and git status bottom right.',
     caption:
       'Bare defaults: the compositor paints its own #0a0a0d backdrop and draws a 2 px crimson frame around the focused window. Clients use server-side decorations, so foot drops its beige client-side title bar.',
   },
@@ -120,18 +120,18 @@ export const shots = [
     label: 'Floating',
     title: 'Float above the tiling',
     file: 'floating-terminal.png',
-    alt: 'A large floating terminal with a crimson border centred over two tiled terminals on the desktop.',
+    alt: 'The fastfetch terminal floating with a crimson border over the two tiled terminals on the desktop.',
     caption:
-      'SUPER+V lifts the master terminal out of the tiling into a centred 800×540 floating window with the same focus border; the two stacked terminals keep their place behind it.',
+      'SUPER+V lifts the fastfetch terminal out of the tiling into a centred 800×540 floating window with the same focus border; the remaining two terminals re-tile behind it.',
   },
   {
     id: 'launcher',
     label: 'Launcher',
     title: 'Launcher on the overlay layer',
     file: 'launcher.png',
-    alt: 'A dark red and black application launcher centred over the desktop with the word foot typed into its search box.',
+    alt: 'A dark red and black application launcher centred over the desktop with the word foot typed into its search box, listing Foot Server, Foot and Foot Client.',
     caption:
-      'wofi on the overlay layer takes the keyboard while it is open; the tiled terminals and the focused border underneath stay untouched.',
+      'wofi on the overlay layer lists the real desktop entries and takes the keyboard while it is open; the tiled terminals and the focused border underneath stay untouched.',
   },
 ] as const
 
