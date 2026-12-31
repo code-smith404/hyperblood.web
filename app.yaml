@@ -1,5 +1,5 @@
 kind: wasmer.io/App.v0
-name: hyperblood-web
+name: hyperblood
 owner: code-smith404
 package: .
 capabilities:

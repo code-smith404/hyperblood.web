@@ -105,7 +105,7 @@ it from source, so a mismatch between source and `dist/` cannot reach the Pages 
 The site is set up for [Wasmer Edge](https://wasmer.io/products/edge). On deploy, Wasmer reads `Staticfile`
 (`root: dist`), mounts that folder at `/public`, places `settings/config.toml` at `/settings/config.toml`, and
 serves everything with [Static Web Server](https://wasmer.io/wasmer/static-web-server). `app.yaml` holds the app
-name (`hyperblood-web`), the owner (`code-smith404`) and enables the Edge CDN cache.
+name (`hyperblood`), the owner (`code-smith404`) and enables the Edge CDN cache.
 
 **Build before every deploy.** There is no remote build step for static sites: Wasmer serves whatever `dist/`
 contains, so run the build first and commit the result.
@@ -123,13 +123,13 @@ wasmer login                              # opens the browser for your Wasmer ac
 wasmer deploy                             # run from the repository root; prints the live URL
 ```
 
-`wasmer deploy` uploads the package (`code-smith404/hyperblood-web`), creates or updates the Edge app and prints
+`wasmer deploy` uploads the package (`code-smith404/hyperblood`), creates or updates the Edge app and prints
 its URL (`https://<app-name>.wasmer.app`, or `https://<app-name>-<owner>.wasmer.app` when the short name is
 already taken) and its dashboard link. If your Wasmer namespace is not `code-smith404`, either change `owner`
 and `name` in `app.yaml` and the package name in `wasmer.toml`, or override them for one deploy:
 
 ```bash
-wasmer deploy --owner <your-wasmer-username> --app-name hyperblood-web --bump
+wasmer deploy --owner <your-wasmer-username> --app-name hyperblood --bump
 ```
 
 `--bump` bumps the package patch version when the same version was already published.
@@ -138,9 +138,9 @@ wasmer deploy --owner <your-wasmer-username> --app-name hyperblood-web --bump
 
 Once the app exists, connect the repository so every push to `main` redeploys the site:
 
-1. Open <https://dashboard.wasmer.io>, select the `hyperblood-web` app, then **Settings → Git**.
+1. Open <https://dashboard.wasmer.io>, select the `hyperblood` app, then **Settings → Git**.
 2. Click **Continue with GitHub** and install the Wasmer GitHub App on `code-smith404` with access to
-   `hyperblood-web`.
+   `hyperblood`.
 3. Click **Connect** next to the repository, set the deployment branch to `main`, and **Save changes**.
 
 Because Wasmer serves the committed `dist/`, a source change only reaches the site after `pnpm build` is run
@@ -171,8 +171,10 @@ Without Wasmer, `pnpm preview` does the same job with Vite's preview server.
 
 ### Site on the web
 
-- Production URL: `https://hyperblood-web.wasmer.app` (or the `-code-smith404`-suffixed URL printed by
-  `wasmer deploy` if the short name is taken). Replace this line with the exact URL once the first deploy is done.
+- Production URL: `https://hyperblood.wasmer.app/` (the short name answered "Not Found" when checked, i.e. no
+  other Wasmer app uses it; if it is taken at deploy time Wasmer prints a `-code-smith404`-suffixed URL instead).
+  The old app `hyperblood-web` stays reachable at `https://hyperblood-web.wasmer.app/` until it is renamed in the
+  dashboard or deleted.
 
 ## License
 

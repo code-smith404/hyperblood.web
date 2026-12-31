@@ -3,7 +3,7 @@
 # the folder named in the Staticfile is mounted at /public and Static Web Server
 # is started with `-w /settings/config.toml`.
 [package]
-name = "code-smith404/hyperblood-web"
+name = "code-smith404/hyperblood"
 version = "0.1.0"
 description = "Official website for HyperBlood — a Hyprland-style Wayland compositor written in Blood."
 
