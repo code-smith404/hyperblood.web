@@ -16,7 +16,7 @@ export const navLinks = [
   { label: 'Installation', href: '#installation' },
 ] as const
 
-export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '33 blood tests'] as const
+export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '43 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -136,11 +136,14 @@ export const keymap: { keys: string[]; action: string }[] = [
   { keys: ['SUPER', 'Return'], action: 'Spawn a terminal (foot)' },
   { keys: ['SUPER', 'Q / C'], action: 'Close the focused window — or the layer holding the keyboard' },
   { keys: ['SUPER', 'J / K'], action: 'Focus the next / previous window' },
+  { keys: ['SUPER', 'Shift', 'J / K'], action: 'Swap the focused window with the next / previous tiled window' },
   { keys: ['SUPER', 'F'], action: 'Toggle fullscreen' },
+  { keys: ['SUPER', 'V'], action: 'Toggle floating' },
   { keys: ['SUPER', '1…9'], action: 'Switch to workspace 1…9' },
   { keys: ['SUPER', 'Shift', '1…9'], action: 'Move the focused window to that workspace and follow it' },
   { keys: ['SUPER', 'left drag'], action: 'Float and move a window' },
   { keys: ['SUPER', 'right drag'], action: 'Resize from the corner nearest the cursor' },
+  { keys: ['SUPER', 'Shift', 'R'], action: 'Reload the config file' },
   { keys: ['SUPER', 'Shift + Q / Esc'], action: 'Quit — every layer surface is sent closed first' },
 ]
 
@@ -192,12 +195,12 @@ export const docLinks: { icon: IconName; tag: string; title: string; text: strin
 export const keymapDocUrl = `${REPO}#keys-super--logo-matched-by-xkb-keysym-like-hyprlands-bind--super-key-action`
 
 export const limits = [
-  'No animations, per-window rules, config reload or input configuration yet',
+  'No animations, per-window rules, multi-output, touchpad settings or idle/session-lock yet',
   'A single output, assumed at (0, 0) by the bridge',
   'No idle or session-lock handling',
   'Up to 32 tracked popups; nested chains are placed relative to the top-level parent',
   'No keyboard-grabbing override-redirect focus (rofi-style), and X11 popups are not in the Blood popup policy',
-  'The keymap is a fixed table in compositor.blood; there is no config file',
+  'No per-device input settings; config errors are only counted, not reported with line numbers',
 ] as const
 
 export const requirements: { label: string; value: string; code?: boolean; href?: string }[] = [
@@ -231,7 +234,7 @@ cd Hyperblood`,
     note: 'Blood toolchain on PATH',
     code: `export BLOOD_CC=clang-16
 ./proto/gen.sh          # once; needs wayland-scanner + wayland-protocols
-blood test              # 33 cases: layout, keys, workspaces, layers, popups
+blood test              # 43 cases: layout, keys, config, workspaces, layers, popups
 blood check && blood lint
 blood build             # produces ./hyprblood`,
   },
