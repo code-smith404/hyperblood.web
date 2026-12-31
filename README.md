@@ -38,7 +38,7 @@ opened from a local static server.
 index.html                 HTML shell: title, description, Open Graph / Twitter tags, JSON-LD, noscript fallback
 public/                    copied to dist/ as-is
   screenshots/             real captures from the compositor (see "Content sources")
-  logo.webp, og-image.png, favicon.*, apple-touch-icon.png, robots.txt
+  logo.webp, og-image.png, favicon.*, apple-touch-icon.png, robots.txt, giscus-theme.css (comment widget theme)
   404.html                 self-contained "page not found" page used by Static Web Server
 src/
   content.ts               every fact, link, command, caption and the keymap on the page
@@ -54,7 +54,7 @@ src/
     Install.tsx            requirements, dependencies, numbered build/run blocks, headless recipe
     CodeBlock.tsx          tiny shell highlighter + copy button (with execCommand fallback)
     GitHubCta.tsx          repository links, issues, source ZIP
-    Comments.tsx           lazy-loaded utterances thread (GitHub Issues as the comment store)
+    Comments.tsx           lazy-loaded giscus thread (GitHub Discussions as the comment store)
     Footer.tsx             branding, project/docs links, license statement
 settings/config.toml       Static Web Server config used on Wasmer Edge and by `wasmer run .`
 Staticfile                 Wasmer Edge: tells the build which folder to serve (`root: dist`)
@@ -80,31 +80,51 @@ together with the source change.
 
 ## Comments
 
-The "Leave a comment" section (`src/components/Comments.tsx`) embeds
-[utterances](https://utteranc.es), an open-source widget that stores every comment as a GitHub issue.
-Its settings live in `src/content.ts` under `comments`: repository `code-smith404/hyperblood.web`, the
-fixed issue term `HyperBlood website comments`, and the `github-dark` theme.
+The "Leave a comment" section (`src/components/Comments.tsx`, linked as **Comments** in the header
+nav) embeds [giscus](https://giscus.app), an open-source widget that stores every comment as a
+GitHub Discussion in the website repository. Settings live in `src/content.ts` under `comments`:
 
-- All comments for the one-page site share a single issue, because the site is served from several
-  hosts (Wasmer Edge, GitHub Pages, a custom domain later) and a `pathname`/`url` mapping would split
-  the thread per address.
-- The utterances script is only injected when the section scrolls close to the viewport, so nothing
-  from `utteranc.es` loads while reading the rest of the page.
-- There is no comment database or server here: GitHub Issues are the store and GitHub sign-in is the
-  account system. The site has no ads or analytics.
+| Field | Value | Notes |
+| --- | --- | --- |
+| `repo` / `repoId` | `code-smith404/hyperblood.web` / `R_kgDOWov3Ew` | repository that stores the threads |
+| `category` / `categoryId` | `General` / `DIC_...` | Discussions category the threads are created in; while `categoryId` is empty the section shows a short "not connected yet" note instead of the widget |
+| `term` | `HyperBlood website comments` | fixed term with `mapping: specific`, so the one-page site has one thread whichever host it is opened from (Wasmer Edge, GitHub Pages, a custom domain) |
+| `themeUrl` | jsDelivr URL of `public/giscus-theme.css` | custom theme in the site palette (surface `#111111`, card `#171717`, line `#262626`, ink `#f5f5f5`, accent `#dc2626`); see below for why jsDelivr |
 
-One-time setup on the website repository (`code-smith404/hyperblood.web`):
+- The giscus script is only injected when the section scrolls close to the viewport, so nothing
+  from `giscus.app` loads while reading the rest of the page.
+- There is no comment database or server here: GitHub Discussions are the store and GitHub sign-in
+  is the account system. The site has no ads or analytics.
 
-1. **Settings → General → Features → Issues**: make sure Issues are enabled.
-2. Install the utterances GitHub App: <https://github.com/apps/utterances> → **Install** → choose the
+### One-time setup on the repository
+
+1. **Settings → General → Features → Discussions**: tick **Discussions** (this creates the default
+   categories, including `General`).
+2. Install the giscus GitHub App: <https://github.com/apps/giscus> → **Install** → choose the
    `code-smith404` account → **Only select repositories** → `hyperblood.web` → **Install**.
-3. Open the site and scroll to **Comments**. The first comment creates the issue titled
-   `HyperBlood website comments` in the repository.
+3. Open <https://giscus.app>, enter the repository `code-smith404/hyperblood.web`, choose the
+   `General` category, and copy the `DIC_...` value of `data-category-id` from the generated
+   snippet into `comments.categoryId` in `src/content.ts`, then run `pnpm build` and commit.
+   (Or open <https://giscus.app/api/discussions/categories?repo=code-smith404/hyperblood.web>
+   once the app is installed and read the `id` of the `General` category.)
 
-Without the app installed, the widget shows a GitHub error message instead of the sign-in prompt.
+### Why the theme is served from jsDelivr
 
-Moderation: edit, delete, lock or close comments exactly like any GitHub issue. Do not rename the
-issue title — utterances looks the thread up by that exact term.
+giscus applies a custom theme by adding `<link rel="stylesheet" crossorigin="anonymous">` inside its
+iframe. GitHub Pages sends `Access-Control-Allow-Origin: *`, but Wasmer Edge does not, so a relative
+URL would fail the CORS check on the Wasmer host. jsDelivr serves the file from this repository with
+`*` CORS and the correct content type:
+`https://cdn.jsdelivr.net/gh/code-smith404/hyperblood.web@main/public/giscus-theme.css`. jsDelivr
+caches `@main` for up to 12 hours; after changing the theme file, purge it with
+<https://purge.jsdelivr.net/gh/code-smith404/hyperblood.web@main/public/giscus-theme.css>. If the
+repository is renamed, update `themeUrl` in `src/content.ts`.
+
+### Moderation
+
+Comments are GitHub Discussions in `code-smith404/hyperblood.web` → **Discussions** tab: edit, delete,
+lock, pin or convert them like any discussion. Do not rename the discussion title — giscus looks the
+thread up by the exact `term`. The old utterances test issue (`HyperBlood website comments`, created
+while the site briefly used utterances) is no longer used and can be deleted from **Issues**.
 
 ## Deploy to GitHub Pages
 

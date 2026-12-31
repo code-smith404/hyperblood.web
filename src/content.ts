@@ -8,14 +8,23 @@ export const BLOOD_URL = 'https://bloodlang.dev'
 export const AUTHOR_URL = 'https://github.com/code-smith404'
 export const SITE_REPO = 'https://github.com/code-smith404/hyperblood.web'
 
-// Comment thread (src/components/Comments.tsx), embedded with utterances:
-// every comment becomes an issue in the website repository. The fixed term
-// keeps one thread for the whole one-page site, whichever host (Wasmer Edge,
-// GitHub Pages, a custom domain) the visitor is on.
+// Comment thread (src/components/Comments.tsx), embedded with giscus
+// (https://giscus.app): every comment becomes a GitHub Discussion in the
+// website repository. One-time setup: enable Discussions in the repository
+// settings, install the giscus GitHub App on it, then paste the category id
+// (starts with DIC_) from https://giscus.app into categoryId below.
+// The widget's look comes from public/giscus-theme.css; it is loaded through
+// jsDelivr because giscus requests custom themes with crossorigin="anonymous"
+// and Wasmer Edge sends no CORS header for the site's own files.
+export const COMMENTS_URL = 'https://github.com/code-smith404/hyperblood.web/discussions'
+
 export const comments = {
   repo: 'code-smith404/hyperblood.web',
-  issueTerm: 'HyperBlood website comments',
-  theme: 'github-dark',
+  repoId: 'R_kgDOWov3Ew',
+  category: 'General',
+  categoryId: '',
+  term: 'HyperBlood website comments',
+  themeUrl: 'https://cdn.jsdelivr.net/gh/code-smith404/hyperblood.web@main/public/giscus-theme.css',
 } as const
 
 export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}`

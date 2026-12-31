@@ -1,0 +1,111 @@
+/* Giscus comment theme for the HyperBlood website.
+ *
+ * Loaded inside the giscus iframe through `data-theme` (see
+ * src/content.ts → comments.themeUrl). It redefines the same CSS variables as
+ * giscus's built-in dark.css so the widget uses the site palette instead of
+ * GitHub's: surface #111111, card #171717, line #262626, ink #f5f5f5,
+ * muted #a1a1aa, accent #dc2626.
+ */
+
+main {
+  /* syntax highlighting for Markdown code blocks in comments */
+  --color-prettylights-syntax-comment: #71717a;
+  --color-prettylights-syntax-constant: #fca5a5;
+  --color-prettylights-syntax-entity: #f87171;
+  --color-prettylights-syntax-storage-modifier-import: #e4e4e7;
+  --color-prettylights-syntax-entity-tag: #4ade80;
+  --color-prettylights-syntax-keyword: #f87171;
+  --color-prettylights-syntax-string: #fca5a5;
+  --color-prettylights-syntax-variable: #fbbf24;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #ef4444;
+  --color-prettylights-syntax-invalid-illegal-text: #f5f5f5;
+  --color-prettylights-syntax-invalid-illegal-bg: #7f1d1d;
+  --color-prettylights-syntax-carriage-return-text: #f5f5f5;
+  --color-prettylights-syntax-carriage-return-bg: #991b1b;
+  --color-prettylights-syntax-string-regexp: #4ade80;
+  --color-prettylights-syntax-markup-list: #fca5a5;
+  --color-prettylights-syntax-markup-heading: #f87171;
+  --color-prettylights-syntax-markup-italic: #e4e4e7;
+  --color-prettylights-syntax-markup-bold: #f5f5f5;
+  --color-prettylights-syntax-markup-deleted-text: #fecaca;
+  --color-prettylights-syntax-markup-deleted-bg: #450a0a;
+  --color-prettylights-syntax-markup-inserted-text: #bbf7d0;
+  --color-prettylights-syntax-markup-inserted-bg: #052e16;
+  --color-prettylights-syntax-markup-changed-text: #fde68a;
+  --color-prettylights-syntax-markup-changed-bg: #451a03;
+  --color-prettylights-syntax-markup-ignored-text: #e4e4e7;
+  --color-prettylights-syntax-markup-ignored-bg: #1e3a8a;
+  --color-prettylights-syntax-meta-diff-range: #fca5a5;
+  --color-prettylights-syntax-brackethighlighter-angle: #71717a;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #3f3f46;
+  --color-prettylights-syntax-constant-other-reference-link: #fca5a5;
+
+  /* buttons: neutral card buttons, accent-red primary button */
+  --color-btn-text: #f5f5f5;
+  --color-btn-bg: #171717;
+  --color-btn-border: #262626;
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-hover-bg: #1e1e1e;
+  --color-btn-hover-border: #3a3a3a;
+  --color-btn-active-bg: #262626;
+  --color-btn-active-border: #52525b;
+  --color-btn-selected-bg: #111111;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #dc2626;
+  --color-btn-primary-border: #dc2626;
+  --color-btn-primary-shadow: 0 10px 40px -12px rgba(220, 38, 38, 0.55);
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-hover-bg: #e53434;
+  --color-btn-primary-hover-border: #e53434;
+  --color-btn-primary-selected-bg: #b91c1c;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+  --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.5);
+  --color-btn-primary-disabled-bg: rgba(220, 38, 38, 0.5);
+  --color-btn-primary-disabled-border: transparent;
+  --color-action-list-item-default-hover-bg: rgba(255, 255, 255, 0.06);
+  --color-segmented-control-bg: rgba(255, 255, 255, 0.06);
+  --color-segmented-control-button-bg: #090909;
+  --color-segmented-control-button-selected-border: #52525b;
+
+  /* text, surfaces and borders */
+  --color-fg-default: #f5f5f5;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-canvas-default: #111111;
+  --color-canvas-overlay: #171717;
+  --color-canvas-inset: #0c0c0c;
+  --color-canvas-subtle: #171717;
+  --color-border-default: #262626;
+  --color-border-muted: #1f1f1f;
+  --color-neutral-muted: rgba(255, 255, 255, 0.1);
+  --color-accent-fg: #fca5a5;
+  --color-accent-emphasis: #dc2626;
+  --color-accent-muted: rgba(220, 38, 38, 0.4);
+  --color-accent-subtle: rgba(220, 38, 38, 0.12);
+  --color-success-fg: #4ade80;
+  --color-attention-fg: #fbbf24;
+  --color-attention-muted: rgba(251, 191, 36, 0.4);
+  --color-attention-subtle: rgba(251, 191, 36, 0.12);
+  --color-danger-fg: #f87171;
+  --color-danger-muted: rgba(248, 113, 113, 0.4);
+  --color-danger-subtle: rgba(248, 113, 113, 0.1);
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-scale-gray-7: #1f1f1f;
+  --color-scale-blue-8: #450a0a;
+
+  /* reaction pills */
+  --color-social-reaction-bg-hover: #1f1f1f;
+  --color-social-reaction-bg-reacted-hover: #450a0a;
+
+  /* the page bundles Inter locally; the iframe cannot read those font files,
+     so body copy falls back to the system UI font while headings keep the
+     site's tracking */
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+main .gsc-comment-box,
+main .gsc-comment {
+  border-radius: 12px;
+}
