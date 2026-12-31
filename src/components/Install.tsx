@@ -1,4 +1,15 @@
-import { BLOOD_URL, ZIP_URL, headlessBlock, installBlocks, optionalTools, requirements } from '../content'
+import {
+  BLOOD_URL,
+  ZIP_URL,
+  headlessBlock,
+  installBlocks,
+  optionalTools,
+  quickInstallBlock,
+  quickInstallFlags,
+  quickInstallNotes,
+  quickInstallScriptUrl,
+  requirements,
+} from '../content'
 import { CodeBlock } from './CodeBlock'
 import { Icon } from './Icons'
 import { SectionHead } from './SectionHead'
@@ -15,10 +26,63 @@ export function Install() {
               Build HyperBlood <span className="text-muted">from source.</span>
             </>
           }
-          text="There are no prebuilt binaries yet. The commands below are the ones the README uses: Debian/Ubuntu dependencies, the Blood toolchain, and a test drive on the headless backend if you have no GPU or seat."
+          text="There are no prebuilt binaries yet. The quick installer builds HyperBlood from source in one command; the steps below are the README's own manual build if you would rather run each one yourself."
         />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
+        {/* quick install */}
+        <div className="mt-12 overflow-hidden rounded-2xl border border-[#3d2020] bg-[linear-gradient(170deg,#170f0f_0%,#111111_60%)] p-6 sm:p-8 lg:mt-14">
+          <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-10">
+            <div className="min-w-0">
+              <p className="eyebrow">Quick install · online</p>
+              <h3 className="mt-3 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-ink">
+                One command, <span className="text-muted">from curl to a desktop.</span>
+              </h3>
+              <p className="mt-4 text-[15px] leading-7 text-muted">
+                Paste this line into a terminal. The script installs the dependencies and the Blood toolchain where
+                needed, clones and builds the compositor, and installs it with its default look ready to run.
+              </p>
+              <a
+                href={quickInstallScriptUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-soft transition-colors hover:text-ink"
+              >
+                Read install.sh first
+                <Icon name="external" className="size-3.5" />
+              </a>
+            </div>
+            <div className="min-w-0 overflow-hidden rounded-xl border border-line bg-[#0c0c0c] shadow-card">
+              <CodeBlock code={quickInstallBlock} title="Install HyperBlood" note="POSIX sh · curl | sh" />
+            </div>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {quickInstallFlags.map((f) => (
+              <li
+                key={f.flag}
+                className="inline-flex items-center gap-2 rounded-md border border-line bg-card px-2.5 py-1 text-xs text-muted"
+              >
+                <code className="font-mono text-[11.5px] text-ink">{f.flag}</code>
+                <span className="hidden sm:inline">— {f.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="mt-5 grid gap-2.5 border-t border-[#2e1c1c] pt-5 text-sm leading-6 text-[#d4c4c4] sm:grid-cols-2">
+            {quickInstallNotes.map((note) => (
+              <li key={note} className="flex items-start gap-2.5">
+                <Icon name="check" className="mt-1 size-3.5 shrink-0 text-ok" />
+                <span className="min-w-0">{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <h3 className="mt-16 font-display text-xl font-bold tracking-tight text-ink">
+          Or do it by hand <span className="font-sans text-base font-normal text-muted">— the same steps, run yourself</span>
+        </h3>
+
+        <div className="mt-6 grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
           {/* requirements */}
           <div className="min-w-0">
             <h3 className="font-display text-xl font-bold tracking-tight text-ink">Requirements</h3>

@@ -268,6 +268,26 @@ blood build             # produces ./hyprblood`,
   },
 ]
 
+// ── Quick install ──────────────────────────────────────────────────────────
+
+export const quickInstallBlock = `curl -fsSL https://raw.githubusercontent.com/code-smith404/Hyperblood/main/install.sh | sh`
+
+export const quickInstallScriptUrl = `${REPO}/blob/main/install.sh`
+
+export const quickInstallFlags: { flag: string; text: string }[] = [
+  { flag: '--prefix DIR', text: 'install under DIR (default ~/.local, /usr/local as root)' },
+  { flag: '--ref REF', text: 'branch or tag to build (default main)' },
+  { flag: '--no-deps', text: 'skip system packages' },
+  { flag: '--no-optional', text: 'skip swaybg, waybar, wofi, foot' },
+]
+
+export const quickInstallNotes = [
+  'Installs to ~/.local/opt/hyperblood (binary + defaults/) with a ~/.local/bin/hyprblood symlink',
+  'apt-get on Debian/Ubuntu (tested on Debian 12, wlroots 0.15); dnf and pacman paths are best-effort and also need wlroots 0.15',
+  'Installs the Blood 0.0.28 toolchain into ~/.blood when blood is not on PATH; needs sudo for the packages',
+  'Flags after the pipe: curl … | sh -s -- --no-deps',
+] as const
+
 export const headlessBlock = `export XDG_RUNTIME_DIR=/tmp/xdg && mkdir -p $XDG_RUNTIME_DIR && chmod 700 $XDG_RUNTIME_DIR
 WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1 ./hyprblood &
 export WAYLAND_DISPLAY=wayland-0
