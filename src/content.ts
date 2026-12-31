@@ -31,8 +31,14 @@ export const comments = {
 // recaptured image under the same name would stay stale in browsers for a year.
 // Bump SHOTS_VERSION whenever public/screenshots/*.png change, so every image
 // URL changes with them.
+//
+// Each capture ships as both the original PNG and a lossless WebP of the same
+// pixels (76% smaller overall). <picture> picks the WebP and falls back to the
+// PNG, so nothing depends on WebP support.
 export const SHOTS_VERSION = '2'
-export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}?v=${SHOTS_VERSION}`
+const shotBase = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}?v=${SHOTS_VERSION}`
+export const shotUrl = (file: string) => shotBase(file)
+export const shotWebp = (file: string) => shotBase(file.replace(/\.png$/, '.webp'))
 
 export const navLinks = [
   { label: 'Home', href: '#home' },
