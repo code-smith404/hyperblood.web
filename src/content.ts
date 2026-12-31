@@ -216,7 +216,7 @@ export const limits = [
 export const requirements: { label: string; value: string; code?: boolean; href?: string }[] = [
   { label: 'System', value: 'Linux with DRM + libinput, or the headless backend' },
   { label: 'Compiler', value: 'clang-16', code: true },
-  { label: 'Compositor', value: 'wlroots 0.15 (libwlroots-dev on Debian / Ubuntu)' },
+  { label: 'Compositor', value: 'wlroots 0.15 — the Debian/Ubuntu package, or 0.15.1 built from source elsewhere' },
   { label: 'Protocols', value: 'wayland-protocols and wayland-scanner' },
   { label: 'Language', value: 'The Blood toolchain on your PATH', href: BLOOD_URL },
   { label: 'Config', value: 'liblua5.4-dev — Lua 5.4 runs config.lua', code: false },
@@ -279,11 +279,13 @@ export const quickInstallFlags: { flag: string; text: string }[] = [
   { flag: '--ref REF', text: 'branch or tag to build (default main)' },
   { flag: '--no-deps', text: 'skip system packages' },
   { flag: '--no-optional', text: 'skip swaybg, waybar, wofi, foot' },
+  { flag: '--build-wlroots', text: 'always build wlroots 0.15.1 into the bundle' },
 ]
 
 export const quickInstallNotes = [
   'Installs to ~/.local/opt/hyperblood (binary + defaults/) with a ~/.local/bin/hyprblood symlink',
-  'apt-get on Debian/Ubuntu (tested on Debian 12, wlroots 0.15); dnf and pacman paths are best-effort and also need wlroots 0.15',
+  'Debian/Ubuntu use the system wlroots 0.15 (apt-get, tested on Debian 12)',
+  'Arch and Fedora ship newer wlroots, so the installer builds wlroots 0.15.1 from source into the bundle (~1 min) and wraps the launcher to load it; the pacman/dnf package lists were not exercised on real Arch/Fedora',
   'Installs the Blood 0.0.28 toolchain into ~/.blood when blood is not on PATH; needs sudo for the packages',
   'Flags after the pipe: curl … | sh -s -- --no-deps',
 ] as const
