@@ -6,6 +6,17 @@ export const ISSUES_URL = `${REPO}/issues`
 export const ZIP_URL = `${REPO}/archive/refs/heads/main.zip`
 export const BLOOD_URL = 'https://bloodlang.dev'
 export const AUTHOR_URL = 'https://github.com/code-smith404'
+export const SITE_REPO = 'https://github.com/code-smith404/hyperblood.web'
+
+// Comment thread (src/components/Comments.tsx), embedded with utterances:
+// every comment becomes an issue in the website repository. The fixed term
+// keeps one thread for the whole one-page site, whichever host (Wasmer Edge,
+// GitHub Pages, a custom domain) the visitor is on.
+export const comments = {
+  repo: 'code-smith404/hyperblood.web',
+  issueTerm: 'HyperBlood website comments',
+  theme: 'github-dark',
+} as const
 
 export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}`
 
@@ -14,6 +25,7 @@ export const navLinks = [
   { label: 'Features', href: '#features' },
   { label: 'Documentation', href: '#documentation' },
   { label: 'Installation', href: '#installation' },
+  { label: 'Comments', href: '#comments' },
 ] as const
 
 export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '43 blood tests'] as const

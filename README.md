@@ -54,6 +54,7 @@ src/
     Install.tsx            requirements, dependencies, numbered build/run blocks, headless recipe
     CodeBlock.tsx          tiny shell highlighter + copy button (with execCommand fallback)
     GitHubCta.tsx          repository links, issues, source ZIP
+    Comments.tsx           lazy-loaded utterances thread (GitHub Issues as the comment store)
     Footer.tsx             branding, project/docs links, license statement
 settings/config.toml       Static Web Server config used on Wasmer Edge and by `wasmer run .`
 Staticfile                 Wasmer Edge: tells the build which folder to serve (`root: dist`)
@@ -76,6 +77,34 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 
 If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
 together with the source change.
+
+## Comments
+
+The "Leave a comment" section (`src/components/Comments.tsx`) embeds
+[utterances](https://utteranc.es), an open-source widget that stores every comment as a GitHub issue.
+Its settings live in `src/content.ts` under `comments`: repository `code-smith404/hyperblood.web`, the
+fixed issue term `HyperBlood website comments`, and the `github-dark` theme.
+
+- All comments for the one-page site share a single issue, because the site is served from several
+  hosts (Wasmer Edge, GitHub Pages, a custom domain later) and a `pathname`/`url` mapping would split
+  the thread per address.
+- The utterances script is only injected when the section scrolls close to the viewport, so nothing
+  from `utteranc.es` loads while reading the rest of the page.
+- There is no comment database or server here: GitHub Issues are the store and GitHub sign-in is the
+  account system. The site has no ads or analytics.
+
+One-time setup on the website repository (`code-smith404/hyperblood.web`):
+
+1. **Settings → General → Features → Issues**: make sure Issues are enabled.
+2. Install the utterances GitHub App: <https://github.com/apps/utterances> → **Install** → choose the
+   `code-smith404` account → **Only select repositories** → `hyperblood.web` → **Install**.
+3. Open the site and scroll to **Comments**. The first comment creates the issue titled
+   `HyperBlood website comments` in the repository.
+
+Without the app installed, the widget shows a GitHub error message instead of the sign-in prompt.
+
+Moderation: edit, delete, lock or close comments exactly like any GitHub issue. Do not rename the
+issue title — utterances looks the thread up by that exact term.
 
 ## Deploy to GitHub Pages
 
