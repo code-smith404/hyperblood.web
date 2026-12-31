@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Icon } from './Icons'
 
 const modes = [
   { id: 1, label: 'Master-stack', short: 'Master', name: 'MASTER-STACK', windows: '3 windows tiled · gap 6 px' },
@@ -94,9 +95,27 @@ export function MockDesktop() {
             )
           })}
         </div>
-        <span aria-hidden="true" className="hidden shrink-0 font-mono text-[10.5px] tracking-[0.16em] text-dim sm:inline">
-          0{mode} / 03
-        </span>
+        <div className="hidden shrink-0 items-center gap-1 sm:flex">
+          <button
+            type="button"
+            aria-label="Previous layout"
+            onClick={() => setMode((((mode + 1) % 3) + 1) as 1 | 2 | 3)}
+            className="grid size-7 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="chevronLeft" className="size-3.5" />
+          </button>
+          <span aria-hidden="true" className="w-8 text-center font-mono text-[10.5px] tracking-[0.12em] text-dim">
+            0{mode}
+          </span>
+          <button
+            type="button"
+            aria-label="Next layout"
+            onClick={() => setMode(((mode % 3) + 1) as 1 | 2 | 3)}
+            className="grid size-7 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="chevronRight" className="size-3.5" />
+          </button>
+        </div>
       </div>
 
       <div className="relative overflow-hidden rounded-2xl border border-[#2f2f2f] bg-[#0d0d0d] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(0,0,0,0.6)]">

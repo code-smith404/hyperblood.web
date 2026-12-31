@@ -10,7 +10,7 @@ export function Hero() {
   const frame = useReveal<HTMLDivElement>(60)
 
   return (
-    <section id="home" className="relative isolate overflow-hidden">
+    <section id="home" className="relative isolate -mt-[76px] overflow-hidden pt-[76px]">
       {/* backdrop: fine grid, two drifting red blooms, a hairline horizon */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid mask-fade-radial absolute inset-0 opacity-50" />
@@ -19,7 +19,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3a1c1c] to-transparent" />
       </div>
 
-      <div className="container-page grid items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1fr_1.06fr] lg:gap-14 lg:pt-20 lg:pb-24">
+      <div className="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100dvh-4.75rem)] lg:grid-cols-[1fr_1.06fr] lg:gap-14 lg:pt-16 lg:pb-20">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-[#3d2020] bg-[#170e0e]/80 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.16em] text-accent-soft uppercase backdrop-blur">
             <span aria-hidden="true" className="animate-pulse-dot size-1.5 rounded-full bg-accent" />
@@ -40,11 +40,11 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#installation" className="btn btn-primary">
+            <a href="#installation" className="btn btn-primary w-full sm:w-auto">
               Install HyperBlood
               <Icon name="arrowDown" className="size-4" />
             </a>
-            <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full sm:w-auto">
               <Icon name="github" className="size-[18px]" />
               Explore GitHub
             </a>

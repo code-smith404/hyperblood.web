@@ -72,77 +72,91 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div
-        className={`relative border-b backdrop-blur-xl transition-colors duration-300 ${
-          scrolled ? 'border-line bg-canvas/85' : 'border-line/60 bg-canvas/60'
-        }`}
-      >
-        <div className="container-page flex h-16 items-center gap-4">
-          <a href="#home" className="group inline-flex items-center gap-2.5" aria-label="HyperBlood — home">
-            <Logo />
-            <Wordmark />
-          </a>
-
-          <nav aria-label="Main" className="mx-auto hidden xl:block">
-            <ul className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/70 p-1">
-              {navLinks.map((link) => {
-                const isActive = active === link.href
-                return (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      aria-current={isActive ? 'location' : undefined}
-                      className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors duration-200 ${
-                        isActive
-                          ? 'bg-card-hi text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
-                          : 'text-muted hover:bg-card/70 hover:text-ink'
-                      }`}
-                    >
-                      {isActive && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
-                      {link.label}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <a
-              href={REPO}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary hidden h-9 rounded-lg px-3 text-[13px] sm:inline-flex"
-            >
-              <Icon name="github" className="size-4" />
-              GitHub
-              <Icon name="external" className="size-3 text-dim" />
-            </a>
-
-            <button
-              type="button"
-              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-card text-ink transition-colors hover:border-line-strong hover:bg-card-hi xl:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <Icon name={open ? 'close' : 'menu'} className="size-5" />
-            </button>
-          </div>
-        </div>
-
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line/60" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]">
         <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-accent-deep via-accent to-accent-bright"
+          className="h-full origin-left bg-gradient-to-r from-accent-deep via-accent to-accent-bright"
           style={{ transform: `scaleX(${progress})`, transition: 'transform 120ms linear' }}
         />
       </div>
 
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[112px] bg-[linear-gradient(to_bottom,#070708_0%,#070708_58%,rgba(7,7,8,0))] transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+
+      <div className="mx-auto flex h-[76px] w-full max-w-[1240px] items-center gap-2 px-3 sm:px-5">
+        <a
+          href="#home"
+          className={`site-pill h-12 shrink-0 gap-2.5 px-3.5 transition-colors duration-300 ${
+            scrolled ? 'bg-canvas/90' : ''
+          }`}
+          aria-label="HyperBlood — home"
+        >
+          <Logo />
+          <Wordmark />
+        </a>
+
+        <nav
+          aria-label="Main"
+          className={`site-pill mx-auto hidden h-12 px-1.5 transition-colors duration-300 xl:flex ${
+            scrolled ? 'bg-canvas/90' : ''
+          }`}
+        >
+          <ul className="flex items-center gap-0.5">
+            {navLinks.map((link) => {
+              const isActive = active === link.href
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 ${
+                      isActive ? 'bg-card-hi text-ink' : 'text-muted hover:bg-card/70 hover:text-ink'
+                    }`}
+                  >
+                    {isActive && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+          <a
+            href={REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`site-pill hidden h-12 gap-2 px-4 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:border-line-strong hover:text-white sm:inline-flex ${
+              scrolled ? 'bg-canvas/90' : ''
+            }`}
+          >
+            <Icon name="github" className="size-4" />
+            GitHub
+            <Icon name="external" className="size-3 text-dim" />
+          </a>
+
+          <button
+            type="button"
+            className={`site-pill size-12 cursor-pointer justify-center text-ink transition-colors duration-200 hover:border-line-strong hover:text-white xl:hidden ${
+              scrolled ? 'bg-canvas/90' : ''
+            }`}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon name={open ? 'close' : 'menu'} className="size-5" />
+          </button>
+        </div>
+      </div>
+
       {open && (
-        <div className="animate-fade-in border-b border-line bg-canvas/95 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:hidden">
-          <nav id="mobile-nav" aria-label="Mobile" className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+        <div className="animate-fade-in mx-3 mb-3 rounded-3xl border border-line bg-canvas/95 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:mx-5 xl:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-7rem)] overflow-y-auto p-3">
             <ul className="grid gap-1">
               {navLinks.map((link) => {
                 const isActive = active === link.href
@@ -152,7 +166,7 @@ export function Header() {
                       href={link.href}
                       onClick={() => setOpen(false)}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] font-medium transition-colors ${
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium transition-colors ${
                         isActive ? 'bg-card text-ink' : 'text-muted hover:bg-card hover:text-ink'
                       }`}
                     >
@@ -167,7 +181,7 @@ export function Header() {
                 )
               })}
             </ul>
-            <div className="mt-4 grid gap-2 border-t border-line pt-4">
+            <div className="mt-3 grid gap-2 border-t border-line pt-3">
               <a href="#installation" onClick={() => setOpen(false)} className="btn btn-primary h-11 text-sm">
                 Install HyperBlood
                 <Icon name="arrowDown" className="size-4" />
