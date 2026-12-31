@@ -37,6 +37,12 @@ export function Footer() {
     <footer className="relative border-t border-line bg-[#060607]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="container-page py-14 sm:py-16">
+        <div aria-hidden="true" className="pointer-events-none mb-10 -translate-x-[0.03em] select-none overflow-hidden sm:mb-12">
+          <span className="block bg-gradient-to-b from-white/[0.1] via-white/[0.04] to-transparent bg-clip-text font-display text-[clamp(3rem,12.5vw,10rem)] leading-[0.8] font-bold tracking-[-0.055em] text-transparent">
+            HyperBlood
+          </span>
+        </div>
+
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
           <div className="max-w-sm">
             <a href="#home" className="inline-flex items-center gap-2.5" aria-label="HyperBlood — back to top">

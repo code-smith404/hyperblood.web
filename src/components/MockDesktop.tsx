@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 const modes = [
-  { id: 1, name: 'MASTER-STACK', windows: '3 windows tiled · gap 6 px' },
-  { id: 2, name: 'TWO WINDOWS', windows: '2 windows tiled · gap 6 px' },
-  { id: 3, name: 'FULLSCREEN', windows: '1 window · covers the output' },
+  { id: 1, label: 'Master-stack', short: 'Master', name: 'MASTER-STACK', windows: '3 windows tiled · gap 6 px' },
+  { id: 2, label: 'Two windows', short: 'Two', name: 'TWO WINDOWS', windows: '2 windows tiled · gap 6 px' },
+  { id: 3, label: 'Fullscreen', short: 'Full', name: 'FULLSCREEN', windows: '1 window · covers the output' },
 ] as const
 
 function Tilde() {
@@ -70,32 +70,42 @@ export function MockDesktop() {
         className="pointer-events-none absolute -inset-x-6 -inset-y-8 rounded-[40px] bg-[radial-gradient(ellipse_at_55%_50%,rgba(220,38,38,0.28),transparent_70%)] blur-2xl"
       />
 
+      {/* layout switcher, floating above the frame */}
+      <div className="relative z-10 mb-3 flex items-center justify-between gap-3">
+        <div role="group" aria-label="Preview layout" className="inline-flex items-center gap-0.5 rounded-full border border-line bg-[#0e0e11] p-1">
+          {modes.map((m) => {
+            const on = m.id === mode
+            return (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={on}
+                aria-label={`Preview ${m.name.toLowerCase()} layout`}
+                onClick={() => setMode(m.id)}
+                className={`inline-flex h-7 shrink-0 cursor-pointer items-center rounded-full px-2.5 text-[11.5px] font-medium whitespace-nowrap transition-colors sm:px-3 ${
+                  on
+                    ? 'bg-accent text-white shadow-[0_8px_20px_-10px_rgba(220,38,38,0.95)]'
+                    : 'text-muted hover:bg-card hover:text-ink'
+                }`}
+              >
+                <span className="sm:hidden">{m.short}</span>
+                <span className="hidden sm:inline">{m.label}</span>
+              </button>
+            )
+          })}
+        </div>
+        <span aria-hidden="true" className="hidden shrink-0 font-mono text-[10.5px] tracking-[0.16em] text-dim sm:inline">
+          0{mode} / 03
+        </span>
+      </div>
+
       <div className="relative overflow-hidden rounded-2xl border border-[#2f2f2f] bg-[#0d0d0d] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(0,0,0,0.6)]">
         {/* compositor bar */}
         <div className="flex h-10 items-center justify-between gap-2 border-b border-line bg-[#121212] px-2.5 sm:px-3">
-          <div role="group" aria-label="Preview layout" className="flex items-center gap-0.5">
-            {modes.map((m) => {
-              const on = m.id === mode
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Preview ${m.name.toLowerCase()} layout`}
-                  onClick={() => setMode(m.id)}
-                  className={`inline-flex h-7 min-w-8 cursor-pointer items-center justify-center rounded-md px-2 font-mono text-[11px] transition-colors ${
-                    on ? 'bg-accent font-semibold text-white' : 'text-[#8b8b94] hover:bg-[#1d1d1d] hover:text-ink'
-                  }`}
-                >
-                  0{m.id}
-                </button>
-              )
-            })}
-          </div>
-          <span className="hidden truncate font-mono text-[11px] tracking-wide text-[#8b8b94] sm:block">
-            hyprblood <span className="text-[#3f3f46]">·</span> desktop preview
+          <span className="truncate font-mono text-[11px] tracking-wide text-[#8b8b94]">
+            hyprblood <span className="text-[#3f3f46]">·</span> {current.name.toLowerCase()}
           </span>
-          <span className="font-mono text-[11px] text-[#8b8b94]">1280 × 720</span>
+          <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-[#8b8b94]">1280 × 720</span>
         </div>
 
         {/* desktop */}
@@ -181,7 +191,7 @@ export function MockDesktop() {
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-ok shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
           LIVE LAYOUT DEMO
-          <span className="hidden text-[#4a4a52] sm:inline">— click 01–03</span>
+          <span className="hidden text-[#4a4a52] sm:inline">— pick a layout above</span>
         </span>
         <span aria-live="polite" className="text-[#a1a1aa]">
           {current.name}

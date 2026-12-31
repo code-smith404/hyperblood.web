@@ -21,7 +21,7 @@ export function SectionHead({
         <span aria-hidden="true" className="h-px w-5 bg-line-strong" />
         <span className="text-muted">{label}</span>
       </p>
-      <h2 className="mt-5 font-display text-[clamp(1.95rem,3.7vw,2.9rem)] leading-[1.06] font-bold tracking-[-0.035em] text-ink">
+      <h2 className="mt-5 font-display text-[clamp(2rem,3.9vw,3.15rem)] leading-[1.06] font-bold tracking-[-0.035em] text-ink">
         {title}
       </h2>
       <p className="mt-4 max-w-[62ch] text-[15.5px] leading-[1.75] text-muted sm:text-base">{text}</p>
