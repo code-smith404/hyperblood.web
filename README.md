@@ -72,7 +72,7 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 | Features, keymap, limits, commands, requirements | [Hyperblood README](https://github.com/code-smith404/Hyperblood#readme) |
 | Documentation cards | Anchor links into that README |
 | Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720) |
-| Logo and `og-image.png` | `logo.webp` and `artifacts/layers-bars.png` in the Hyperblood repository |
+| Logo and `og-image.png` | `logo.webp` and `artifacts/default-desktop.png` in the Hyperblood repository |
 | GitHub links, issues, source ZIP, version facts | The public repository itself — no download counts, stars or testimonials |
 
 If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
