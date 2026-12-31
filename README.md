@@ -77,6 +77,27 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
 together with the source change.
 
+## Deploy to GitHub Pages
+
+`.github/workflows/pages.yml` builds the site on every push to `main` and publishes `dist/` with
+GitHub Pages. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**
+(the workflow also asks for this itself via `actions/configure-pages`, but a manual switch is the
+fallback if the token is not allowed to enable Pages). The workflow needs the Pages setting on the
+repository's `github-pages` environment; no secrets are required.
+
+The public URL depends on the repository name:
+
+| Repository | URL |
+| --- | --- |
+| `code-smith404/hyperblood.github.io` (current) | `https://code-smith404.github.io/hyperblood.github.io/` |
+| `code-smith404/code-smith404.github.io` | `https://code-smith404.github.io/` |
+| `hyperblood/hyperblood.github.io` (repo moved to an org/account named `hyperblood`) | `https://hyperblood.github.io/` |
+| any repo with a custom domain (add it under Settings → Pages → Custom domain) | that domain |
+
+`vite.config.ts` uses `base: './'`, so the same build works at the root and under a project
+subpath. The `dist/` folder stays committed for Wasmer Edge; on GitHub Pages the workflow rebuilds
+it from source, so a mismatch between source and `dist/` cannot reach the Pages site.
+
 ## Deploy to Wasmer Edge
 
 The site is set up for [Wasmer Edge](https://wasmer.io/products/edge). On deploy, Wasmer reads `Staticfile`
