@@ -22,7 +22,7 @@ export const comments = {
   repo: 'code-smith404/hyperblood.web',
   repoId: 'R_kgDOWov3Ew',
   category: 'General',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWov3E84DO1Ro',
   term: 'HyperBlood website comments',
   themeUrl: 'https://cdn.jsdelivr.net/gh/code-smith404/hyperblood.web@main/public/giscus-theme.css',
 } as const
