@@ -1,39 +1,47 @@
-import { REPO, heroFacts } from '../content'
+import { REPO, heroFacts, quickInstallBlock, quickInstallScriptUrl, shotUrl, shots } from '../content'
+import { CopyButton } from './CodeBlock'
 import { Icon } from './Icons'
-import { MockDesktop } from './MockDesktop'
+import { useReveal } from './Reveal'
+
+const heroShot = shots[0]
 
 export function Hero() {
+  const copy = useReveal<HTMLDivElement>(120)
+  const frame = useReveal<HTMLDivElement>(60)
+
   return (
-    <section id="home" className="relative isolate overflow-hidden border-b border-line">
-      {/* backdrop: fine grid, two soft red glows, a horizon line of light */}
+    <section id="home" className="relative isolate overflow-hidden">
+      {/* backdrop: fine grid, two drifting red blooms, a hairline horizon */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-grid mask-fade-radial absolute inset-0 opacity-60" />
-        <div className="absolute -top-48 right-[-12%] h-[620px] w-[780px] rounded-full bg-[radial-gradient(closest-side,rgba(220,38,38,0.22),transparent)] blur-2xl" />
-        <div className="absolute top-32 left-[-18%] h-[460px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(153,27,27,0.2),transparent)] blur-2xl" />
+        <div className="bg-grid mask-fade-radial absolute inset-0 opacity-50" />
+        <div className="animate-drift absolute -top-52 right-[-10%] h-[640px] w-[780px] rounded-full bg-[radial-gradient(closest-side,rgba(220,38,38,0.22),transparent)] blur-3xl" />
+        <div className="absolute top-28 left-[-16%] h-[520px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(153,27,27,0.18),transparent)] blur-3xl" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3a1c1c] to-transparent" />
       </div>
 
-      <div className="container-page grid items-center gap-12 pt-14 pb-16 sm:pt-18 lg:grid-cols-[1.02fr_1.06fr] lg:gap-14 lg:pt-22 lg:pb-24">
+      <div className="container-page grid items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1fr_1.06fr] lg:gap-14 lg:pt-20 lg:pb-24">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#3d1f1f] bg-[#190f0f] px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-accent-soft uppercase">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_#dc2626]" />
-            Wayland compositor · written in Blood
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-[#3d2020] bg-[#170e0e]/80 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.16em] text-accent-soft uppercase backdrop-blur">
+            <span aria-hidden="true" className="animate-pulse-dot size-1.5 rounded-full bg-accent" />
+            Open source · Wayland compositor
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.55rem,5.4vw,4.35rem)] leading-[1.0] font-bold tracking-[-0.045em] text-ink">
-            <span className="block">Take Control of</span>
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,5.1vw,4.3rem)] leading-[0.98] font-bold tracking-[-0.045em] text-ink">
+            <span className="block">Take control of</span>
             <span className="block">
-              Your <span className="text-accent">Wayland</span>
+              your <span className="text-accent">Wayland</span>
             </span>
-            <span className="block">Experience.</span>
+            <span className="block">experience.</span>
           </h1>
 
-          <p className="mt-6 max-w-[34rem] text-[17px] leading-[1.7] text-muted">
-            HyperBlood is an open-source Wayland compositor project built for a modern Linux desktop experience.
+          <p className="mt-6 max-w-[35rem] text-[16.5px] leading-[1.75] text-muted sm:text-[17px]">
+            HyperBlood is an open-source Wayland compositor project built for a modern Linux desktop experience —
+            tiling, layer-shell surfaces, popups and XWayland, with window-management policy written in Blood.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#installation" className="btn btn-primary">
-              Get Started
+              Install HyperBlood
               <Icon name="arrowDown" className="size-4" />
             </a>
             <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
@@ -42,7 +50,39 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-dim" aria-label="Project facts">
+          <div ref={copy} className="mt-7 w-full max-w-[35rem]">
+            <div className="flex items-center gap-2 rounded-xl border border-line bg-[#0b0b0e] py-1.5 pr-1.5 pl-3">
+              <span aria-hidden="true" className="font-mono text-[13px] text-accent">
+                $
+              </span>
+              <div className="relative min-w-0 flex-1">
+                <code className="block overflow-x-auto font-mono text-[11px] whitespace-nowrap text-[#d4d4d8] [scrollbar-width:none] sm:text-xs">
+                  {quickInstallBlock}
+                </code>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0b0b0e] to-transparent"
+                />
+              </div>
+              <CopyButton text={quickInstallBlock} />
+            </div>
+            <p className="mt-2.5 font-mono text-[10.5px] tracking-wide text-dim">
+              One command · builds from source ·{' '}
+              <a
+                href={quickInstallScriptUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted underline decoration-[#3f3f46] underline-offset-4 transition-colors hover:text-ink"
+              >
+                read install.sh
+              </a>
+            </p>
+          </div>
+
+          <ul
+            className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-dim"
+            aria-label="Project facts"
+          >
             {heroFacts.map((fact, i) => (
               <li key={fact} className="inline-flex items-center gap-3">
                 {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-[#3f3f46]" />}
@@ -52,19 +92,58 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="min-w-0">
-          <MockDesktop />
-          <p className="mt-2 text-center font-mono text-[11px] text-[#5c5c66]">
-            Live layout preview — real captures from the compositor are in{' '}
-            <a href="#showcase" className="text-[#8b8b94] underline decoration-[#3f3f46] underline-offset-4 hover:text-ink">
-              Showcase
-            </a>
-          </p>
+        <div ref={frame} className="relative min-w-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-10 rounded-[48px] bg-[radial-gradient(ellipse_at_60%_45%,rgba(220,38,38,0.26),transparent_70%)] blur-2xl"
+          />
+
+          <figure className="group relative">
+            <div className="relative overflow-hidden rounded-2xl border border-[#2f2f37] bg-[#0b0b0e] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_50px_100px_-40px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.7)]">
+              <div className="flex items-center gap-3 border-b border-line bg-[#111115] px-4 py-2.5">
+                <span aria-hidden="true" className="terminal-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="truncate font-mono text-[11.5px] text-muted">
+                  hyprblood <span className="text-[#4a4a54]">·</span> master-stack{' '}
+                  <span className="text-[#4a4a54]">·</span> workspace 1
+                </span>
+                <span className="ml-auto hidden shrink-0 font-mono text-[10.5px] text-dim sm:block">1280 × 720</span>
+              </div>
+
+              <div className="relative overflow-hidden">
+                <img
+                  src={shotUrl(heroShot.file)}
+                  alt={heroShot.alt}
+                  width={1280}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
+                />
+              </div>
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-[#0d0d10] px-4 py-2.5">
+                <span className="font-mono text-[10px] tracking-wide text-dim">
+                  foot · waybar · swaybg — real capture
+                </span>
+                <a
+                  href="#showcase"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted transition-colors hover:text-ink"
+                >
+                  All captures
+                  <Icon name="arrowRight" className="size-3" />
+                </a>
+              </figcaption>
+            </div>
+
+          </figure>
         </div>
       </div>
 
       {/* fact strip */}
-      <div className="border-t border-line bg-surface/70">
+      <div className="border-t border-line bg-surface/60">
         <div className="container-page grid grid-cols-2 lg:grid-cols-4">
           {(
             [
@@ -76,14 +155,21 @@ export function Hero() {
           ).map(([icon, title, text], i) => (
             <div
               key={title}
-              className={`flex items-center gap-3 py-5 pr-3 lg:px-6 ${
-                ['', 'border-l border-line pl-5 lg:pl-6', 'border-t border-line lg:border-t-0 lg:border-l lg:pl-6', 'border-t border-l border-line pl-5 lg:border-t-0 lg:pl-6'][i]
+              className={`group flex items-center gap-3 py-5 transition-colors hover:bg-card/40 ${
+                [
+                  'pr-3 lg:px-6',
+                  'border-l border-line pl-5 lg:pl-6',
+                  'border-t border-line lg:border-t-0 lg:border-l lg:pl-6',
+                  'border-t border-l border-line pl-5 lg:border-t-0 lg:pl-6',
+                ][i]
               }`}
             >
-              <Icon name={icon} className="size-5 shrink-0 text-accent" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-card text-accent transition-colors group-hover:border-[#3d2020] group-hover:text-accent-soft">
+                <Icon name={icon} className="size-[18px]" />
+              </span>
               <div className="min-w-0">
-                <p className="font-display text-[15px] leading-tight font-bold text-ink">{title}</p>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-dim">{text}</p>
+                <p className="font-display text-[14.5px] leading-tight font-bold text-ink">{title}</p>
+                <p className="mt-0.5 font-mono text-[10px] leading-snug text-dim sm:text-[10.5px]">{text}</p>
               </div>
             </div>
           ))}

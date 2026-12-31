@@ -48,16 +48,18 @@
 }
 
 @theme {
-  --color-canvas: #090909;
-  --color-surface: #111111;
-  --color-card: #171717;
-  --color-line: #262626;
-  --color-line-strong: #3a3a3a;
-  --color-ink: #f5f5f5;
-  --color-muted: #a1a1aa;
-  --color-dim: #71717a;
+  --color-canvas: #070708;
+  --color-surface: #0a0a0c;
+  --color-card: #101013;
+  --color-card-hi: #15151a;
+  --color-line: #222228;
+  --color-line-strong: #3a3a43;
+  --color-ink: #f5f5f6;
+  --color-muted: #a4a4ae;
+  --color-dim: #6f6f7a;
   --color-accent: #dc2626;
-  --color-accent-deep: #991b1b;
+  --color-accent-bright: #f87171;
+  --color-accent-deep: #7f1d1d;
   --color-accent-soft: #fca5a5;
   --color-ok: #4ade80;
 
@@ -65,17 +67,23 @@
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.035) inset, 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  --shadow-lift:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -28px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(220, 38, 38, 0.12);
   --shadow-glow: 0 10px 40px -12px rgba(220, 38, 38, 0.55);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: #2e2e2e transparent;
+    scrollbar-color: #2e2e36 transparent;
     background-color: var(--color-canvas);
+    color-scheme: dark;
   }
 
   body {
@@ -88,14 +96,27 @@
     overflow-x: hidden;
   }
 
+  /* A whisper of film grain so the large black areas never look flat. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
   ::selection {
-    background: rgba(220, 38, 38, 0.4);
+    background: rgba(220, 38, 38, 0.38);
     color: #fff;
   }
 
   :focus-visible {
     outline: 2px solid #f87171;
     outline-offset: 3px;
+    border-radius: 2px;
   }
 
   h1,
@@ -108,6 +129,28 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-variant-ligatures: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2e2e36;
+    border: 3px solid var(--color-canvas);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #43434d;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -126,29 +169,28 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-shell {
+    @apply relative scroll-mt-20 border-t border-line py-16 sm:py-20 lg:py-24;
   }
 
   /* Faint blueprint grid used behind the hero; fades out towards the bottom. */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .mask-fade-radial {
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 28%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 72% 62% at 50% 28%, #000 25%, transparent 100%);
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.16em] text-accent-soft uppercase;
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.2em] text-accent-soft uppercase;
   }
 
   .eyebrow::before {
@@ -157,31 +199,182 @@
   }
 
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-150;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-[14.5px] font-semibold whitespace-nowrap;
+    transition:
+      transform 0.2s var(--ease-out-expo),
+      box-shadow 0.25s var(--ease-out-expo),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
   }
 
   .btn-primary {
-    @apply bg-accent text-white shadow-glow hover:bg-[#e53434];
+    @apply text-white;
+    background-image: linear-gradient(180deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 1px 2px rgba(0, 0, 0, 0.6),
+      0 14px 34px -14px rgba(220, 38, 38, 0.8);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 1px 2px rgba(0, 0, 0, 0.6),
+      0 18px 44px -14px rgba(220, 38, 38, 0.9);
   }
 
   .btn-secondary {
-    @apply border border-line bg-card text-ink hover:border-line-strong hover:bg-[#1e1e1e];
+    @apply border border-line bg-card text-ink;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-secondary:hover {
+    @apply border-line-strong;
+    background-color: #17171c;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply text-muted;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-card text-ink;
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-card;
+    @apply relative rounded-2xl border border-line bg-card;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-link {
+    transition:
+      transform 0.25s var(--ease-out-expo),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .card-link:hover {
+    @apply border-line-strong;
+    background-color: #141419;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
   }
 
   .kbd {
-    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-[#333] bg-[#1f1f1f] px-1.5 font-mono text-[11px] font-medium text-[#e4e4e7] shadow-[0_1px_0_rgba(255,255,255,0.05)_inset,0_2px_0_rgba(0,0,0,0.5)];
+    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-[#34343c] bg-[#1c1c22] px-1.5 font-mono text-[11px] font-medium text-[#e6e6ea];
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 2px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .terminal {
+    @apply overflow-hidden rounded-2xl border border-line bg-[#0a0a0c];
+    box-shadow: var(--shadow-card);
+  }
+
+  .terminal-bar {
+    @apply flex items-center gap-3 border-b border-line bg-[#111115] px-4 py-2.5;
+  }
+
+  .terminal-dots {
+    @apply flex shrink-0 gap-1.5;
+  }
+
+  .terminal-dots i {
+    @apply block size-2.5 rounded-full bg-[#3a3a43];
+  }
+
+  .terminal-dots i:first-child {
+    @apply bg-accent;
+  }
+
+  .hairline {
+    background: linear-gradient(to right, transparent, rgba(220, 38, 38, 0.45), transparent);
+  }
+
+}
+
+/* Scroll-reveal: elements fade and rise once when they enter the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
-/* Slim, dark scrollbars for the code blocks and the page. */
+/* Slow ambient drift for the hero light blooms. */
+@keyframes hb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+  }
+}
+
+.animate-drift {
+  animation: hb-drift 26s var(--ease-out-expo) infinite alternate;
+}
+
+@keyframes hb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 5px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: hb-pulse 2.6s ease-in-out infinite;
+}
+
+/* Slim, dark scrollbars for the code blocks. */
 pre::-webkit-scrollbar {
   height: 8px;
 }
 pre::-webkit-scrollbar-thumb {
-  background: #2e2e2e;
+  background: #33333c;
   border-radius: 999px;
+}
+
+@keyframes hb-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: hb-fade-in 0.22s var(--ease-out-expo) both;
 }

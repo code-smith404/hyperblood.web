@@ -74,7 +74,7 @@ export function Comments() {
     <section
       id="comments"
       aria-labelledby="comments-title"
-      className="relative scroll-mt-20 border-t border-line py-24 sm:py-28"
+      className="section-shell"
     >
       <div className="container-page">
         <SectionHead
@@ -84,7 +84,7 @@ export function Comments() {
           text="Questions, feedback or ideas for the project? Sign in with GitHub once and the thread below opens for writing. Comments are stored as GitHub Discussions in the website repository, with no separate comment server involved."
         />
 
-        <div className="mt-10 rounded-2xl border border-line bg-surface p-2 shadow-card sm:p-4">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-card sm:p-4">
           {connected ? (
             <div ref={host} className="min-h-28" />
           ) : (
@@ -94,7 +94,7 @@ export function Comments() {
           )}
         </div>
 
-        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dim">
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[10.5px] text-dim">
           <Icon name="github" className="size-4" />
           <span>Comment thread powered by</span>
           <a
