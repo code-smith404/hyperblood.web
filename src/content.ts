@@ -104,7 +104,7 @@ export const shots = [
     file: 'default-desktop.png',
     alt: 'Three foot terminals tiled on a dark red wallpaper with a slim top bar: the focused master terminal on the left runs fastfetch and has a crimson border, the stack on the right lists the repository and shows git status with grey borders.',
     caption:
-      'The default look on a headless 1280×720 output: three plain foot shells started by the compositor — one running fastfetch (which reports WM hyprblood, terminal foot 1.13.1, display 1280x720) — with a 2 px #dc2626 focus border, #2f2f35 on the others and 10 px gaps. The bar (waybar) and wallpaper (swaybg) are layer-shell add-ons.',
+      'The default look on a headless 1280×720 output: a plain first launch with no config file: hyprblood starts its own bar (waybar, defaults/waybar) and dark-red wallpaper (swaybg, defaults/wallpaper.png), and three foot shells run fastfetch (which reports WM hyprblood, terminal foot 1.13.1, display 1280x720), ls and git status, with a 2 px #dc2626 focus border, #2f2f35 on the others and 10 px gaps.',
   },
   {
     id: 'tiling',
@@ -113,7 +113,7 @@ export const shots = [
     file: 'headless-3-terminals.png',
     alt: 'Three foot terminals tiled directly on a near-black backdrop with crimson and grey focus borders and no title bars: fastfetch on the left, a repository listing top right and git status bottom right.',
     caption:
-      'Bare defaults: the compositor paints its own #0a0a0d backdrop and draws a 2 px crimson frame around the focused window. Clients use server-side decorations, so foot drops its beige client-side title bar.',
+      'With a config file that starts no bar or wallpaper the compositor paints its own #0a0a0d backdrop and draws a 2 px crimson frame around the focused window. Clients use server-side decorations, so foot drops its beige client-side title bar.',
   },
   {
     id: 'floating',
@@ -131,7 +131,7 @@ export const shots = [
     file: 'launcher.png',
     alt: 'A dark red and black application launcher centred over the desktop with the word foot typed into its search box, listing Foot Server, Foot and Foot Client.',
     caption:
-      'wofi on the overlay layer lists the real desktop entries and takes the keyboard while it is open; the tiled terminals and the focused border underneath stay untouched.',
+      'SUPER+D opens wofi on the overlay layer with the defaults/wofi theme; it lists the real desktop entries and takes the keyboard while it is open, leaving the tiled terminals and the focused border underneath untouched.',
   },
 ] as const
 
