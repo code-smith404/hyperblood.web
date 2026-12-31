@@ -44,7 +44,7 @@ export const features: { icon: IconName; file: string; title: string; text: stri
     icon: 'layout',
     file: 'layout.blood',
     title: 'Master-stack tiling',
-    text: 'The first window takes the master slot on the left at full height; the rest stack in a column beside it with 6 px gaps. Floating windows keep their own geometry, and fullscreen covers the whole output.',
+    text: 'The first window takes the master slot on the left at full height; the rest stack in a column beside it with 10 px gaps by default. Floating windows keep their own geometry, and fullscreen covers the whole output.',
   },
   {
     icon: 'layers',
@@ -98,58 +98,40 @@ export const flow = [
 
 export const shots = [
   {
-    id: 'tiling',
-    label: 'Tiling',
-    title: 'Master-stack tiling',
-    file: 'headless-3-terminals.png',
-    alt: 'Three foot terminals tiled on a dark desktop: a large master window on the left and two windows stacked on the right.',
+    id: 'desktop',
+    label: 'Desktop',
+    title: 'The default look',
+    file: 'default-desktop.png',
+    alt: 'Three foot terminals tiled on a dark red wallpaper with a slim top bar: the focused master terminal on the left has a crimson border, two stacked terminals on the right have grey borders.',
     caption:
-      'Three foot terminals on a headless output: window 0 is the master on the left at 3/5 of the usable width, the other two stack in a column on the right with 6 px gaps.',
+      'The default look on a headless 1280×720 output: the focused terminal gets a 2 px #dc2626 border, the other two a #2f2f35 one, with 10 px gaps around the master-stack layout. The bar (waybar), wallpaper (swaybg) and themed foot are layer-shell and client add-ons.',
   },
   {
-    id: 'layers',
-    label: 'Layer shell',
-    title: 'Layer-shell bars',
-    file: 'layers-bars.png',
-    alt: 'Top and bottom bars shrink the tiled area, with a small corner overlay and a navy wallpaper behind.',
+    id: 'tiling',
+    label: 'Bare defaults',
+    title: 'No bar, no wallpaper, no title bars',
+    file: 'headless-3-terminals.png',
+    alt: 'Three themed terminals tiled directly on a near-black backdrop with crimson and grey focus borders and no title bars.',
     caption:
-      'Top and bottom bars claim exclusive zones before any window is placed; a corner overlay sits on the top layer and the wallpaper on the background layer.',
+      'Bare defaults: the compositor paints its own #0a0a0d backdrop and draws a 2 px crimson frame around the focused window. Clients use server-side decorations, so foot drops its beige client-side title bar.',
+  },
+  {
+    id: 'floating',
+    label: 'Floating',
+    title: 'Float above the tiling',
+    file: 'floating-terminal.png',
+    alt: 'A large floating terminal with a crimson border centred over two tiled terminals on the desktop.',
+    caption:
+      'SUPER+V lifts the master terminal out of the tiling into a centred 800×540 floating window with the same focus border; the two stacked terminals keep their place behind it.',
   },
   {
     id: 'launcher',
     label: 'Launcher',
-    title: 'Exclusive-keyboard launcher',
-    file: 'layers-launcher.png',
-    alt: 'A centred launcher on the overlay layer above two tiled terminals.',
+    title: 'Launcher on the overlay layer',
+    file: 'launcher.png',
+    alt: 'A dark red and black application launcher centred over the desktop with the word foot typed into its search box.',
     caption:
-      'A launcher on the overlay layer takes the keyboard while it is open, without disturbing the tiling underneath.',
-  },
-  {
-    id: 'menu',
-    label: 'Bar menu',
-    title: 'Popups on bars',
-    file: 'layers-popup.png',
-    alt: 'A menu opening as an xdg popup below a button in the top bar, above the tiled terminals.',
-    caption:
-      'A bar menu opens as an xdg popup on the top layer, below its bar button and above the tiled windows.',
-  },
-  {
-    id: 'window-popup',
-    label: 'Window popup',
-    title: 'Popups on windows',
-    file: 'popup-window-flip.png',
-    alt: 'A 200 by 140 orange popup flipped above a click point near the bottom edge of a teal application window.',
-    caption:
-      'A click at (1100, 650) near the bottom edge opens the 200×140 popup at (901, 511)–(1100, 650), fully on screen, and it keeps following the window when dragged.',
-  },
-  {
-    id: 'x11',
-    label: 'XWayland',
-    title: 'X11 apps maximize',
-    file: 'xwayland-maximized.png',
-    alt: 'An X11 test window maximized to fill the area below a 30 pixel top bar.',
-    caption:
-      'An Xlib client asks for maximize through _NET_WM_STATE; the view fills the usable area at (0, 30)–(1279, 719) and unmaximizes back to its tile.',
+      'wofi on the overlay layer takes the keyboard while it is open; the tiled terminals and the focused border underneath stay untouched.',
   },
 ] as const
 
