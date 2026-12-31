@@ -37,9 +37,10 @@ export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Features', href: '#features' },
-  { label: 'Documentation', href: '#documentation' },
-  { label: 'Configuration', href: '#configuration' },
-  { label: 'Installation', href: '#installation' },
+  { label: 'Showcase', href: '#showcase' },
+  { label: 'Docs', href: '#documentation' },
+  { label: 'Config', href: '#configuration' },
+  { label: 'Install', href: '#installation' },
   { label: 'Comments', href: '#comments' },
 ] as const
 

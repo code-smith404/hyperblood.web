@@ -113,26 +113,47 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
     <button
       type="button"
       onClick={onCopy}
-      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-2.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
+      className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-card px-2.5 text-[11px] font-medium text-muted transition-colors hover:border-line-strong hover:bg-card-hi hover:text-ink"
       aria-label={`${label} to clipboard`}
     >
       <Icon name={state === 'copied' ? 'check' : 'copy'} className={`size-3.5 ${state === 'copied' ? 'text-ok' : ''}`} />
       <span aria-hidden="true">{state === 'copied' ? 'Copied' : state === 'failed' ? 'Press Ctrl+C' : label}</span>
+      <span className="sr-only" role="status">
+        {state === 'copied' ? 'Copied to clipboard' : ''}
+      </span>
     </button>
   )
 }
 
-export function CodeBlock({ code, title, note }: { code: string; title: string; note?: string }) {
+export function CodeBlock({
+  code,
+  title,
+  note,
+  header = true,
+  wrap = false,
+}: {
+  code: string
+  title: string
+  note?: string
+  header?: boolean
+  wrap?: boolean
+}) {
   return (
     <div className="min-w-0">
-      <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-5">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
-          <span className="font-display text-sm font-bold text-ink">{title}</span>
-          {note && <span className="font-mono text-[11px] text-dim">{note}</span>}
+      {header && (
+        <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-2.5 sm:px-5">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="font-display text-[12.5px] font-bold text-ink">{title}</span>
+            {note && <span className="font-mono text-[10.5px] text-dim">{note}</span>}
+          </div>
+          <CopyButton text={code} />
         </div>
-        <CopyButton text={code} />
-      </div>
-      <pre className="overflow-x-auto px-4 pt-3 pb-4 font-mono text-[12.5px] leading-[1.75] text-[#d4d4d8] sm:px-5 sm:pb-5 sm:text-[13px]">
+      )}
+      <pre
+        className={`px-4 py-4 font-mono text-[12.5px] leading-[1.8] text-[#d4d4d8] sm:px-5 sm:text-[13px] ${
+          wrap ? 'break-words whitespace-pre-wrap' : 'overflow-x-auto'
+        }`}
+      >
         <code>{highlight(code)}</code>
       </pre>
     </div>

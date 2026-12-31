@@ -116,12 +116,16 @@ export function MockDesktop() {
                 <p className="truncate">
                   <span className="text-ok">✓</span> {current.windows}
                 </p>
+                <p className="truncate text-[#a1a1aa]">
+                  <span className="text-ok">✓</span> blood test 43/43 <span className="text-dim">·</span> lint 0
+                </p>
                 {fullscreen && (
                   <p className="truncate">
                     <span className="text-ok">✓</span> fullscreen covers the whole output
                   </p>
                 )}
-                <p className="pt-2 text-accent">
+                <p className="truncate text-[#7c7c85]">// SUPER+J focus · SUPER+V float · SUPER+1…9 ws</p>
+                <p className="pt-1.5 text-accent">
                   ❯ <span aria-hidden="true" className="ml-1 inline-block h-3 w-1.5 translate-y-[2px] bg-accent" />
                 </p>
               </div>
@@ -158,9 +162,9 @@ export function MockDesktop() {
                       <p className="truncate">
                         <Tilde /> <span className="text-dim">$</span> blood test
                       </p>
-                      <p className="truncate text-[#a1a1aa]">ok listed=33 picked=33</p>
+                      <p className="truncate text-[#a1a1aa]">ok listed=43 picked=43</p>
                       <p className="truncate">
-                        <span className="text-ok">passed=33</span> <span className="text-dim">failed=0</span>
+                        <span className="text-ok">passed=43</span> <span className="text-dim">failed=0</span>
                       </p>
                       <p className="truncate text-[#7c7c85]">// layout.blood + layers.blood</p>
                     </div>

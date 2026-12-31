@@ -1,3 +1,4 @@
+import { BackToTop } from './components/BackToTop'
 import { Comments } from './components/Comments'
 import { Configure } from './components/Configure'
 import { Docs } from './components/Docs'
@@ -33,6 +34,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   )
 }

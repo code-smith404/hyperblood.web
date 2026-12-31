@@ -42,6 +42,14 @@ const paths = {
     />
   ),
   external: <path d="M6 18 18 6M8 6h10v10" />,
+  chevronLeft: <path d="m14.5 5-7 7 7 7" />,
+  chevronRight: <path d="m9.5 5 7 7-7 7" />,
+  arrowUp: <path d="M12 20V5m-6 6 6-6 6 6" />,
+  maximize: <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4" />,
+  star: (
+    <path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9L12 3.6Z" />
+  ),
+  spark: <path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8" />,
   arrowRight: <path d="M4 12h15m-6-6 6 6-6 6" />,
   arrowDown: <path d="M12 4v15m-6-6 6 6 6-6" />,
   download: <path d="M12 3v12m-4-4 4 4 4-4M5 20h14" />,

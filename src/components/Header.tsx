@@ -6,22 +6,49 @@ import { Logo, Wordmark } from './Logo'
 export function Header() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('#home')
+  const [scrolled, setScrolled] = useState(false)
+  const [progress, setProgress] = useState(0)
 
-  // Close the mobile panel when the viewport grows past the md breakpoint.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1280px)')
     const onChange = () => mq.matches && setOpen(false)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  // Close on Escape.
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
   }, [open])
+
+  // Scroll progress plus the glass state for the sticky bar.
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0)
+      setScrolled(window.scrollY > 12)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   // Scroll-spy: highlight the nav link for the section crossing the middle of the viewport.
   useEffect(() => {
@@ -44,90 +71,121 @@ export function Header() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/80 backdrop-blur-xl">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <a href="#home" className="inline-flex items-center gap-2.5" aria-label="HyperBlood — home">
-          <Logo />
-          <Wordmark />
-        </a>
-
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => {
-            const isActive = active === link.href
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'true' : undefined}
-                className={`relative inline-flex h-10 items-center rounded-lg px-3.5 text-sm font-medium transition-colors ${
-                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                }`}
-              >
-                {link.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-3.5 -bottom-[13px] h-px bg-accent transition-opacity ${
-                    isActive ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              </a>
-            )
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={REPO}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary hidden h-10 px-3.5 text-sm sm:inline-flex"
-          >
-            <Icon name="github" className="size-4" />
-            GitHub
-            <Icon name="external" className="size-3 text-dim" />
+    <header className="sticky top-0 z-50">
+      <div
+        className={`relative border-b backdrop-blur-xl transition-colors duration-300 ${
+          scrolled ? 'border-line bg-canvas/85' : 'border-line/60 bg-canvas/60'
+        }`}
+      >
+        <div className="container-page flex h-16 items-center gap-4">
+          <a href="#home" className="group inline-flex items-center gap-2.5" aria-label="HyperBlood — home">
+            <Logo />
+            <Wordmark />
           </a>
 
-          <button
-            type="button"
-            className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-card text-ink transition-colors hover:border-line-strong md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <Icon name={open ? 'close' : 'menu'} className="size-5" />
-          </button>
-        </div>
-      </div>
+          <nav aria-label="Main" className="mx-auto hidden xl:block">
+            <ul className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/70 p-1">
+              {navLinks.map((link) => {
+                const isActive = active === link.href
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors duration-200 ${
+                        isActive
+                          ? 'bg-card-hi text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                          : 'text-muted hover:bg-card/70 hover:text-ink'
+                      }`}
+                    >
+                      {isActive && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
+                      {link.label}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
 
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-canvas/95 backdrop-blur-xl md:hidden">
-          <div className="container-page flex flex-col py-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className={`rounded-lg px-3 py-3 text-[15px] font-medium transition-colors ${
-                  active === link.href ? 'bg-card text-ink' : 'text-muted hover:bg-card hover:text-ink'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <a
               href={REPO}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="btn btn-secondary mt-3 h-11 text-sm sm:hidden"
+              className="btn btn-secondary hidden h-9 rounded-lg px-3 text-[13px] sm:inline-flex"
             >
               <Icon name="github" className="size-4" />
               GitHub
               <Icon name="external" className="size-3 text-dim" />
             </a>
+
+            <button
+              type="button"
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-card text-ink transition-colors hover:border-line-strong hover:bg-card-hi xl:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <Icon name={open ? 'close' : 'menu'} className="size-5" />
+            </button>
           </div>
-        </nav>
+        </div>
+
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line/60" />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-accent-deep via-accent to-accent-bright"
+          style={{ transform: `scaleX(${progress})`, transition: 'transform 120ms linear' }}
+        />
+      </div>
+
+      {open && (
+        <div className="animate-fade-in border-b border-line bg-canvas/95 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:hidden">
+          <nav id="mobile-nav" aria-label="Mobile" className="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+            <ul className="grid gap-1">
+              {navLinks.map((link) => {
+                const isActive = active === link.href
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] font-medium transition-colors ${
+                        isActive ? 'bg-card text-ink' : 'text-muted hover:bg-card hover:text-ink'
+                      }`}
+                    >
+                      {link.label}
+                      {isActive ? (
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                      ) : (
+                        <Icon name="chevronRight" className="size-4 text-[#4a4a54]" />
+                      )}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="mt-4 grid gap-2 border-t border-line pt-4">
+              <a href="#installation" onClick={() => setOpen(false)} className="btn btn-primary h-11 text-sm">
+                Install HyperBlood
+                <Icon name="arrowDown" className="size-4" />
+              </a>
+              <a
+                href={REPO}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="btn btn-secondary h-11 text-sm"
+              >
+                <Icon name="github" className="size-4" />
+                View on GitHub
+                <Icon name="external" className="size-3 text-dim" />
+              </a>
+            </div>
+          </nav>
+        </div>
       )}
     </header>
   )

@@ -6,7 +6,7 @@ export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <span
       aria-hidden="true"
-      className={`relative block shrink-0 overflow-hidden bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_8px_24px_-8px_rgba(220,38,38,0.7)] ${box}`}
+      className={`relative block shrink-0 overflow-hidden bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.16),0_8px_24px_-8px_rgba(220,38,38,0.75)] ${box}`}
     >
       <span
         className="absolute inset-0 bg-no-repeat"

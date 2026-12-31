@@ -6,9 +6,10 @@ HyperBlood is a Hyprland-style Wayland compositor written in [Blood](https://blo
 The compositor lives in [code-smith404/Hyperblood](https://github.com/code-smith404/Hyperblood); this repository
 holds only the website (the React + Vite source and the production build in `dist/` that Wasmer Edge serves).
 
-The site is a single static page: hero with a live layout preview, features, real compositor screenshots, the
-README-backed documentation index, default keymap, honest limits, build instructions with copy buttons, and a
-GitHub section. Everything is self-hosted — fonts, icons, screenshots and scripts — with no third-party requests.
+The site is a single static page: a hero built around a real compositor capture, six capability cards with an
+interactive tiling preview, a screenshot gallery with a full-size lightbox, the README-backed documentation index
+(default keymap, honest limits), configuration and build instructions with copy buttons, a GitHub section, and a
+giscus thread. Everything is self-hosted — fonts, icons, screenshots and scripts — with no third-party requests.
 
 ## Stack
 
@@ -45,17 +46,22 @@ src/
   index.css                Tailwind import, @font-face rules, theme tokens, a few component classes
   App.tsx, main.tsx        page assembly
   components/
-    Header.tsx             sticky nav, scroll-spy, mobile panel
-    Hero.tsx               headline, subtitle, CTAs, project facts
+    Header.tsx             sticky nav, scroll progress, scroll-spy, mobile panel
+    Hero.tsx               headline, subtitle, CTAs, command line, project facts, hero capture
+    Features.tsx           six capability cards, the tiling preview + "How the two halves talk" flow
     MockDesktop.tsx        interactive CSS preview of the master-stack / two-window / fullscreen layouts
-    Features.tsx           six capability cards + "How the two halves talk" flow
-    Showcase.tsx           accessible tab list over the real screenshots
+    Showcase.tsx           tabs, thumbnails and a keyboard-navigable full-size lightbox over the real screenshots
     Docs.tsx               README section links, default keymap, honest limits
+    Configure.tsx          config file lookup, plain and Lua panels, reload notes
     Install.tsx            requirements, dependencies, numbered build/run blocks, headless recipe
-    CodeBlock.tsx          tiny shell highlighter + copy button (with execCommand fallback)
     GitHubCta.tsx          repository links, issues, source ZIP
     Comments.tsx           lazy-loaded giscus thread (GitHub Discussions as the comment store)
     Footer.tsx             branding, project/docs links, license statement
+    SectionHead.tsx        numbered section header used across the page
+    CodeBlock.tsx          tiny shell highlighter + copy button (with execCommand fallback)
+    Reveal.tsx             IntersectionObserver-based scroll reveal (honours prefers-reduced-motion)
+    BackToTop.tsx          floating "back to top" control
+    Icons.tsx, Logo.tsx    inline icon set and the project mark
 settings/config.toml       Static Web Server config used on Wasmer Edge and by `wasmer run .`
 Staticfile                 Wasmer Edge: tells the build which folder to serve (`root: dist`)
 wasmer.toml                package manifest for running locally with the Wasmer runtime
