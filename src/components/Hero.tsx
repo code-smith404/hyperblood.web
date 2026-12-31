@@ -99,6 +99,10 @@ export function Hero() {
           />
 
           <figure className="group relative">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-[linear-gradient(135deg,rgba(220,38,38,0.5),rgba(127,29,29,0.2)_48%,rgba(10,10,12,0)_76%)]"
+            />
             <div className="relative overflow-hidden rounded-2xl border border-[#2f2f37] bg-[#0b0b0e] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_50px_100px_-40px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.7)]">
               <div className="flex items-center gap-3 border-b border-line bg-[#111115] px-4 py-2.5">
                 <span aria-hidden="true" className="terminal-dots">
