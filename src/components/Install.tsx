@@ -8,7 +8,7 @@ export function Install() {
     <section id="installation" className="relative scroll-mt-20 border-t border-line py-24 sm:py-28 lg:py-32">
       <div className="container-page">
         <SectionHead
-          index="04"
+          index="05"
           label="Installation"
           title={
             <>

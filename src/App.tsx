@@ -1,4 +1,5 @@
 import { Comments } from './components/Comments'
+import { Configure } from './components/Configure'
 import { Docs } from './components/Docs'
 import { Features } from './components/Features'
 import { Footer } from './components/Footer'
@@ -25,6 +26,7 @@ export default function App() {
         <Features />
         <Showcase />
         <Docs />
+        <Configure />
         <Install />
         <GitHubCta />
         <Comments />

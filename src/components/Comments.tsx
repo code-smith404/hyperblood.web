@@ -78,7 +78,7 @@ export function Comments() {
     >
       <div className="container-page">
         <SectionHead
-          index="05"
+          index="06"
           label="Comments"
           title={<span id="comments-title">Leave a comment.</span>}
           text="Questions, feedback or ideas for the project? Sign in with GitHub once and the thread below opens for writing. Comments are stored as GitHub Discussions in the website repository, with no separate comment server involved."

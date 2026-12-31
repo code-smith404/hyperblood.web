@@ -10,7 +10,17 @@ function highlight(code: string): ReactNode[] {
     for (let i = 0; i < line.length; i++) {
       const ch = line[i]
       if (ch === "'") inSingle = !inSingle
-      else if (ch === '#' && !inSingle && (i === 0 || /\s/.test(line[i - 1]))) {
+      else if (
+        ch === '-' &&
+        line[i + 1] === '-' &&
+        (i + 2 === line.length || /\s/.test(line[i + 2])) &&
+        !inSingle &&
+        (i === 0 || /\s/.test(line[i - 1]))
+      ) {
+        codePart = line.slice(0, i)
+        comment = line.slice(i)
+        break
+      } else if (ch === '#' && !inSingle && (i === 0 || /\s/.test(line[i - 1]))) {
         codePart = line.slice(0, i)
         comment = line.slice(i)
         break

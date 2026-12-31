@@ -33,6 +33,7 @@ export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Features', href: '#features' },
   { label: 'Documentation', href: '#documentation' },
+  { label: 'Configuration', href: '#configuration' },
   { label: 'Installation', href: '#installation' },
   { label: 'Comments', href: '#comments' },
 ] as const
@@ -137,6 +138,7 @@ export const shots = [
 
 export const keymap: { keys: string[]; action: string }[] = [
   { keys: ['SUPER', 'Return'], action: 'Spawn a terminal (foot)' },
+  { keys: ['SUPER', 'D'], action: 'Spawn the launcher (wofi --show drun)' },
   { keys: ['SUPER', 'Q / C'], action: 'Close the focused window — or the layer holding the keyboard' },
   { keys: ['SUPER', 'J / K'], action: 'Focus the next / previous window' },
   { keys: ['SUPER', 'Shift', 'J / K'], action: 'Swap the focused window with the next / previous tiled window' },
@@ -212,9 +214,21 @@ export const requirements: { label: string; value: string; code?: boolean; href?
   { label: 'Compositor', value: 'wlroots 0.15 (libwlroots-dev on Debian / Ubuntu)' },
   { label: 'Protocols', value: 'wayland-protocols and wayland-scanner' },
   { label: 'Language', value: 'The Blood toolchain on your PATH', href: BLOOD_URL },
+  { label: 'Config', value: 'liblua5.4-dev — Lua 5.4 runs config.lua', code: false },
 ]
 
-export const optionalTools = ['foot', 'wayland-utils', 'grim', 'wtype', 'swaybg', 'xwayland', 'x11-apps', 'x11-utils']
+export const optionalTools = [
+  'foot',
+  'waybar',
+  'wofi',
+  'swaybg',
+  'wayland-utils',
+  'grim',
+  'wtype',
+  'xwayland',
+  'x11-apps',
+  'x11-utils',
+]
 
 export const installBlocks: { n: string; title: string; note: string; code: string }[] = [
   {
@@ -222,7 +236,7 @@ export const installBlocks: { n: string; title: string; note: string; code: stri
     title: 'Dependencies',
     note: 'Debian / Ubuntu · wlroots 0.15',
     code: `sudo apt-get install -y clang-16 libwlroots-dev libwayland-dev libxkbcommon-dev \\
-    wayland-protocols libdrm-dev libpixman-1-dev`,
+    wayland-protocols libdrm-dev libpixman-1-dev liblua5.4-dev`,
   },
   {
     n: '02',
@@ -237,7 +251,7 @@ cd Hyperblood`,
     note: 'Blood toolchain on PATH',
     code: `export BLOOD_CC=clang-16
 ./proto/gen.sh          # once; needs wayland-scanner + wayland-protocols
-blood test              # 43 cases: layout, keys, config, workspaces, layers, popups
+blood test              # 43 cases: layout, keys, config, Lua, workspaces, layers, popups
 blood check && blood lint
 blood build             # produces ./hyprblood`,
   },
@@ -255,6 +269,119 @@ export WAYLAND_DISPLAY=wayland-0
 swaybg -c '#1d3557' &   # wallpaper
 foot &                  # any xdg-shell client tiles automatically
 grim /tmp/shot.png      # wlr-screencopy works`
+
+// ── Configuration guide ────────────────────────────────────────────────────
+
+export const configPaths = [
+  {
+    n: '1',
+    path: '$HYPRBLOOD_CONFIG',
+    note: 'A path to any file. A name ending in .lua is read as Lua, anything else as the plain format.',
+  },
+  {
+    n: '2',
+    path: '$XDG_CONFIG_HOME/hyprblood/config.lua',
+    note: 'Lua 5.4 script — wins over a plain config file in the same folder. Defaults to ~/.config.',
+  },
+  {
+    n: '3',
+    path: '$XDG_CONFIG_HOME/hyprblood/config',
+    note: 'Plain key = value file, read when no config.lua exists.',
+  },
+] as const
+
+export const configPlainBlock = `# ~/.config/hyprblood/config — plain key = value
+# The lookup order above applies; # starts a whole-line comment.
+gaps = 10                       # 0..64 px around tiled windows
+kb_layout = us                  # xkb layout, variant and options
+kb_variant = intl
+kb_options = ctrl:nocaps
+kb_repeat = 40 300              # repeat rate (keys/s), delay (ms)
+
+exec-once = foot -e htop        # run once at session start (max 8)
+exec-once = swaybg -i /wall.png
+
+# bind = MODS, KEY, ACTION [arg]   (up to 64 bindings)
+bind = SUPER, Return, spawn foot
+bind = SUPER, D, spawn wofi --show drun
+bind = SUPER, Q, close
+bind = SUPER SHIFT, Q, quit
+bind = SUPER, J, focus next
+bind = SUPER SHIFT, J, swap next
+bind = SUPER, F, fullscreen
+bind = SUPER, V, float
+bind = SUPER, 1, workspace 1
+bind = SUPER SHIFT, 1, movetoworkspace 1
+bind = SUPER SHIFT, R, reload
+bind = ALT, Tab, focus next`
+
+export const configLuaBlock = `-- ~/.config/hyprblood/config.lua — run by Lua 5.4, reloaded on save
+gaps = 12
+kb_layout = "us"
+kb_repeat = { 40, 300 }                 -- rate (keys/s), delay (ms)
+
+exec_once("swaybg -i " .. os.getenv("HOME") .. "/wall.png")
+exec_once("waybar")
+
+bind("SUPER", "Return", "spawn", "foot")
+bind("SUPER", "D", "spawn", "wofi --show drun")
+bind("SUPER", "Q", "close")
+bind("SUPER, Shift+J, swap next")       -- or one Hyprland-style string
+
+-- variables, loops and helper functions are ordinary Lua
+local desktop = { "foot", "foot -e htop", "wofi --show drun" }
+for i, cmd in ipairs(desktop) do
+  bind("SUPER", tostring(i), "workspace " .. i)
+end
+for n = 1, 9 do
+  bind("SUPER SHIFT", tostring(n), "movetoworkspace " .. n)
+end
+
+-- a Lua error is logged with its line and the session falls back to the
+-- built-in defaults and default look instead of failing`
+
+export const configStartBlock = `# the complete default keymap, written as Lua
+mkdir -p ~/.config/hyprblood
+cp defaults/config.lua ~/.config/hyprblood/config.lua
+
+# optional themes the screenshots use
+cp defaults/foot/foot.ini ~/.config/foot/
+cp defaults/fastfetch/config.jsonc ~/.config/fastfetch/
+cp defaults/wofi/config defaults/wofi/style.css ~/.config/wofi/`
+
+export const configActions: { action: string; text: string }[] = [
+  { action: 'spawn <sh command>', text: 'Run a shell command through sh -c' },
+  { action: 'close', text: 'Close the focused window — or the layer holding the keyboard' },
+  { action: 'quit', text: 'Send every layer surface closed, then exit' },
+  { action: 'focus next | prev', text: 'Move focus to the next / previous window' },
+  { action: 'swap next | prev', text: 'Swap the focused window with its neighbour in the stack' },
+  { action: 'fullscreen', text: 'Toggle fullscreen on the focused window' },
+  { action: 'float', text: 'Toggle floating, keeping the current geometry' },
+  { action: 'workspace 1..9', text: 'Switch to that workspace' },
+  { action: 'movetoworkspace 1..9', text: 'Move the focused window there and follow it' },
+  { action: 'reload', text: 'Re-read the config and re-apply bindings, gaps and keyboard' },
+]
+
+export const configNotes: { title: string; text: string }[] = [
+  {
+    title: 'The default look is a fallback',
+    text: 'With no config file hyprblood uses the built-in keymap and starts its own bar and wallpaper from defaults/. The moment a config file exists — plain or Lua — it replaces the whole keymap and takes over the session, so add exec_once lines if you still want a bar, wallpaper or terminal.',
+  },
+  {
+    title: 'Keys and modifiers',
+    text: 'Modifiers are SUPER / LOGO / WIN, SHIFT, CTRL / CONTROL and ALT, separated by spaces, + or _; at least one is required and they must match exactly. Keys are one character or names such as Return, Escape, Tab, Space, Backspace, Delete, Home, End, Prior, Next, Left, Up, Right, Down, Insert, Print, Menu and F1…F12. A later bind for the same modifiers and key replaces the earlier one.',
+  },
+  {
+    title: 'Reloading',
+    text: 'SUPER + Shift + R (if bound), kill -HUP <pid> or kill -USR2 <pid> re-read the file, re-apply bindings, gaps and keyboard settings and re-tile the current workspace. A missing file keeps the current settings.',
+  },
+  {
+    title: 'What happens to bad lines',
+    text: 'In the plain format unknown or malformed lines are skipped and counted without dropping the rest of the file. In config.lua a syntax or runtime error is logged as hyprblood: config.lua: <message> and the session falls back to the built-in defaults plus the default look.',
+  },
+]
+
+export const configDocsUrl = `${REPO}#configuration`
 
 export const repoFiles = [
   'layout.blood',
