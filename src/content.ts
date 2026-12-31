@@ -290,6 +290,16 @@ export const quickInstallNotes = [
   'Flags after the pipe: curl … | sh -s -- --no-deps',
 ] as const
 
+export const windowBlock = `WLR_BACKENDS=x11 hyprblood
+# or, from a checkout: WLR_BACKENDS=x11 ./hyprblood`
+
+export const windowNotes = [
+  'Opens HyperBlood as a resizable 1024×768 window on your current desktop — no logout, no TTY',
+  'Needs XWayland: most Wayland desktops already set DISPLAY; otherwise run Xwayland :1 & and use DISPLAY=:1',
+  'Click the window for keyboard focus; your host desktop keeps its own shortcuts, so some SUPER combinations may not reach HyperBlood',
+  'Bar, wallpaper, launcher and tiling work inside the window; real monitors, touchpad and lid (DRM + libinput) need a TTY session',
+] as const
+
 export const headlessBlock = `export XDG_RUNTIME_DIR=/tmp/xdg && mkdir -p $XDG_RUNTIME_DIR && chmod 700 $XDG_RUNTIME_DIR
 WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1 ./hyprblood &
 export WAYLAND_DISPLAY=wayland-0
