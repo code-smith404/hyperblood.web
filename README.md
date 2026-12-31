@@ -79,19 +79,21 @@ together with the source change.
 
 ## Deploy to GitHub Pages
 
+The site is published at **https://code-smith404.github.io/**. The repository is named
+`code-smith404.github.io`, which makes it the GitHub Pages user site for the `code-smith404`
+account, so it is served at the domain root.
+
 `.github/workflows/pages.yml` builds the site on every push to `main` and publishes `dist/` with
 GitHub Pages. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**
 (the workflow also asks for this itself via `actions/configure-pages`, but a manual switch is the
-fallback if the token is not allowed to enable Pages). The workflow needs the Pages setting on the
-repository's `github-pages` environment; no secrets are required.
+fallback if the token is not allowed to enable Pages). No secrets are required.
 
 The public URL depends on the repository name:
 
 | Repository | URL |
 | --- | --- |
-| `code-smith404/hyperblood.github.io` (current) | `https://code-smith404.github.io/hyperblood.github.io/` |
-| `code-smith404/code-smith404.github.io` | `https://code-smith404.github.io/` |
-| `hyperblood/hyperblood.github.io` (repo moved to an org/account named `hyperblood`) | `https://hyperblood.github.io/` |
+| `code-smith404/code-smith404.github.io` (this repository) | `https://code-smith404.github.io/` |
+| any other name under `code-smith404` | `https://code-smith404.github.io/<repository>/` |
 | any repo with a custom domain (add it under Settings → Pages → Custom domain) | that domain |
 
 `vite.config.ts` uses `base: './'`, so the same build works at the root and under a project
