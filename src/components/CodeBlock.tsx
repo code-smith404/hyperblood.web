@@ -62,7 +62,7 @@ function highlight(code: string): ReactNode[] {
     return (
       <span key={lineIndex}>
         {nodes}
-        {comment && <span className="text-[#5f5f68]">{comment}</span>}
+        {comment && <span className="text-[#8a8a94]">{comment}</span>}
         {lineIndex < all.length - 1 ? '\n' : ''}
       </span>
     )

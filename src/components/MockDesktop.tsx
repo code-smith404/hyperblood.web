@@ -8,7 +8,7 @@ const modes = [
 ] as const
 
 function Tilde() {
-  return <span className="text-accent">~/Hyperblood</span>
+  return <span className="text-accent-text">~/Hyperblood</span>
 }
 
 function WindowBar({ title }: { title: string }) {
@@ -154,7 +154,7 @@ export function MockDesktop() {
                   </p>
                 )}
                 <p className="truncate text-[#7c7c85]">// SUPER+J focus · SUPER+V float · SUPER+1…9 ws</p>
-                <p className="pt-1.5 text-accent">
+                <p className="pt-1.5 text-accent-text">
                   ❯ <span aria-hidden="true" className="ml-1 inline-block h-3 w-1.5 translate-y-[2px] bg-accent" />
                 </p>
               </div>
@@ -210,7 +210,7 @@ export function MockDesktop() {
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-ok shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
           LIVE LAYOUT DEMO
-          <span className="hidden text-[#4a4a52] sm:inline">— pick a layout above</span>
+          <span className="hidden text-dim sm:inline">— pick a layout above</span>
         </span>
         <span aria-live="polite" className="text-[#a1a1aa]">
           {current.name}
