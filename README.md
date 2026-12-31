@@ -171,10 +171,10 @@ Without Wasmer, `pnpm preview` does the same job with Vite's preview server.
 
 ### Site on the web
 
-- Production URL: `https://hyperblood.wasmer.app/` (the short name answered "Not Found" when checked, i.e. no
-  other Wasmer app uses it; if it is taken at deploy time Wasmer prints a `-code-smith404`-suffixed URL instead).
-  The old app `hyperblood-web` stays reachable at `https://hyperblood-web.wasmer.app/` until it is renamed in the
-  dashboard or deleted.
+- Production URL: `https://hyperblood.wasmer.app/`. The Wasmer app, its package and the npm package name are
+  all `hyperblood` now (owner `code-smith404`); if the short name is taken at deploy time Wasmer prints a
+  `-code-smith404`-suffixed URL instead. The previously deployed app keeps serving under its old URL until it is
+  renamed or deleted in the Wasmer dashboard.
 
 ## License
 
