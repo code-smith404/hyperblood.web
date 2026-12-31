@@ -119,6 +119,7 @@ export function Configure() {
                 'Globals: gaps (0..64), kb_layout, kb_variant, kb_options, kb_repeat = { rate, delay }',
                 'bind(line) or bind(mods, key, action[, argument]), up to 64 bindings',
                 'exec_once(command), up to 8 startup commands',
+                'HYPRBLOOD_DEFAULTS is exported to every spawned command and points at defaults/',
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2.5">
                   <Icon name="check" className="mt-1 size-3.5 shrink-0 text-ok" />

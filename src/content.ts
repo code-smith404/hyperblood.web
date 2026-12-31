@@ -130,15 +130,15 @@ export const shots = [
     label: 'Launcher',
     title: 'Launcher on the overlay layer',
     file: 'launcher.png',
-    alt: 'A dark red and black application launcher centred over the desktop with the word foot typed into its search box, listing Foot Server, Foot and Foot Client.',
+    alt: 'A rounded near-black application launcher with a crimson selection bar and red search icon centred over the desktop, the word foot typed into its search box, listing Foot Server, Foot and Foot Client.',
     caption:
-      'SUPER+D opens wofi on the overlay layer with the defaults/wofi theme; it lists the real desktop entries and takes the keyboard while it is open, leaving the tiled terminals and the focused border underneath untouched.',
+      'SUPER+D runs defaults/wofi.sh: wofi opens on the overlay layer in the HyperBlood theme — near-black card, 1 px #26262c rules, crimson #dc2626 selection, monospace like the bar — with no ~/.config/wofi needed. It lists the real desktop entries and takes the keyboard while it is open, leaving the tiled terminals and the focused border underneath untouched.',
   },
 ] as const
 
 export const keymap: { keys: string[]; action: string }[] = [
   { keys: ['SUPER', 'Return'], action: 'Spawn a terminal (foot)' },
-  { keys: ['SUPER', 'D'], action: 'Spawn the launcher (wofi --show drun)' },
+  { keys: ['SUPER', 'D'], action: 'Open the launcher: wofi with the HyperBlood theme (or your own ~/.config/wofi)' },
   { keys: ['SUPER', 'Q / C'], action: 'Close the focused window — or the layer holding the keyboard' },
   { keys: ['SUPER', 'J / K'], action: 'Focus the next / previous window' },
   { keys: ['SUPER', 'Shift', 'J / K'], action: 'Swap the focused window with the next / previous tiled window' },
@@ -303,7 +303,8 @@ exec-once = swaybg -i /wall.png
 
 # bind = MODS, KEY, ACTION [arg]   (up to 64 bindings)
 bind = SUPER, Return, spawn foot
-bind = SUPER, D, spawn wofi --show drun
+bind = SUPER, D, spawn sh "$HYPRBLOOD_DEFAULTS/wofi.sh"
+bind = SUPER, T, spawn foot -e htop
 bind = SUPER, Q, close
 bind = SUPER SHIFT, Q, quit
 bind = SUPER, J, focus next
@@ -324,7 +325,7 @@ exec_once("swaybg -i " .. os.getenv("HOME") .. "/wall.png")
 exec_once("waybar")
 
 bind("SUPER", "Return", "spawn", "foot")
-bind("SUPER", "D", "spawn", "wofi --show drun")
+bind("SUPER", "D", "spawn", 'sh "$HYPRBLOOD_DEFAULTS/wofi.sh"')   -- themed launcher
 bind("SUPER", "Q", "close")
 bind("SUPER, Shift+J, swap next")       -- or one Hyprland-style string
 
@@ -344,9 +345,12 @@ export const configStartBlock = `# the complete default keymap, written as Lua
 mkdir -p ~/.config/hyprblood
 cp defaults/config.lua ~/.config/hyprblood/config.lua
 
-# optional themes the screenshots use
+# optional terminal themes the screenshots use
 cp defaults/foot/foot.ini ~/.config/foot/
 cp defaults/fastfetch/config.jsonc ~/.config/fastfetch/
+
+# the launcher already loads defaults/wofi on its own;
+# copy it only if you want to override it
 cp defaults/wofi/config defaults/wofi/style.css ~/.config/wofi/`
 
 export const configActions: { action: string; text: string }[] = [
@@ -374,6 +378,10 @@ export const configNotes: { title: string; text: string }[] = [
   {
     title: 'Reloading',
     text: 'SUPER + Shift + R (if bound), kill -HUP <pid> or kill -USR2 <pid> re-read the file, re-apply bindings, gaps and keyboard settings and re-tile the current workspace. A missing file keeps the current settings.',
+  },
+  {
+    title: 'The launcher theme',
+    text: 'hyprblood exports HYPRBLOOD_DEFAULTS (the defaults/ folder next to the binary) to everything it spawns. The default SUPER+D runs sh "$HYPRBLOOD_DEFAULTS/wofi.sh", which opens wofi --show drun with defaults/wofi/config and style.css unless you already have your own wofi config or style in ~/.config/wofi — those always win.',
   },
   {
     title: 'What happens to bad lines',
