@@ -106,7 +106,7 @@ export function Features() {
               <p className="mt-4 flex items-start gap-2.5 text-sm leading-6 text-muted">
                 <Icon name="check" className="mt-1 size-4 shrink-0 text-ok" />
                 <span>
-                  43 <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout, keys,
+                  44 <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout, keys,
                   workspaces, the window table, layer placement and popup constraints.
                 </span>
               </p>

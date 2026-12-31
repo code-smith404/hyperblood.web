@@ -50,7 +50,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '43 blood tests'] as const
+export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '44 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -156,7 +156,7 @@ export const keymap: { keys: string[]; action: string }[] = [
   { keys: ['SUPER', 'Shift', 'J / K'], action: 'Swap the focused window with the next / previous tiled window' },
   { keys: ['SUPER', 'F'], action: 'Toggle fullscreen' },
   { keys: ['SUPER', 'V'], action: 'Toggle floating' },
-  { keys: ['SUPER', '1…9'], action: 'Switch to workspace 1…9' },
+  { keys: ['SUPER', '1…9'], action: 'Switch to workspace 1…9 and refocus the window you had focused there last' },
   { keys: ['SUPER', 'Shift', '1…9'], action: 'Move the focused window to that workspace and follow it' },
   { keys: ['SUPER', 'left drag'], action: 'Float and move a window' },
   { keys: ['SUPER', 'right drag'], action: 'Resize from the corner nearest the cursor' },
@@ -263,7 +263,7 @@ cd Hyperblood`,
     note: 'Blood toolchain on PATH',
     code: `export BLOOD_CC=clang-16
 ./proto/gen.sh          # once; needs wayland-scanner + wayland-protocols
-blood test              # 43 cases: layout, keys, config, Lua, workspaces, layers, popups
+blood test              # 44 cases: layout, keys, config, Lua, workspaces, layers, popups
 blood check && blood lint
 blood build             # produces ./hyprblood`,
   },
@@ -405,7 +405,7 @@ export const configActions: { action: string; text: string }[] = [
   { action: 'swap next | prev', text: 'Swap the focused window with its neighbour in the stack' },
   { action: 'fullscreen', text: 'Toggle fullscreen on the focused window' },
   { action: 'float', text: 'Toggle floating, keeping the current geometry' },
-  { action: 'workspace 1..9', text: 'Switch to that workspace' },
+  { action: 'workspace 1..9', text: 'Switch to that workspace, refocusing the window you had focused there last' },
   { action: 'movetoworkspace 1..9', text: 'Move the focused window there and follow it' },
   { action: 'reload', text: 'Re-read the config and re-apply bindings, gaps and keyboard' },
 ]

@@ -146,7 +146,7 @@ export function MockDesktop() {
                   <span className="text-ok">✓</span> {current.windows}
                 </p>
                 <p className="truncate text-[#a1a1aa]">
-                  <span className="text-ok">✓</span> blood test 43/43 <span className="text-dim">·</span> lint 0
+                  <span className="text-ok">✓</span> blood test 44/44 <span className="text-dim">·</span> lint 0
                 </p>
                 {fullscreen && (
                   <p className="truncate">
@@ -191,7 +191,7 @@ export function MockDesktop() {
                       <p className="truncate">
                         <Tilde /> <span className="text-dim">$</span> blood test
                       </p>
-                      <p className="truncate text-[#a1a1aa]">ok listed=43 picked=43</p>
+                      <p className="truncate text-[#a1a1aa]">ok listed=44 picked=44</p>
                       <p className="truncate">
                         <span className="text-ok">passed=43</span> <span className="text-dim">failed=0</span>
                       </p>
