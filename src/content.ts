@@ -27,7 +27,12 @@ export const comments = {
   themeUrl: 'https://cdn.jsdelivr.net/gh/code-smith404/hyperblood.web@main/public/giscus-theme.css',
 } as const
 
-export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}`
+// Wasmer Edge serves the screenshots with cache-control: max-age=31536000, so a
+// recaptured image under the same name would stay stale in browsers for a year.
+// Bump SHOTS_VERSION whenever public/screenshots/*.png change, so every image
+// URL changes with them.
+export const SHOTS_VERSION = '2'
+export const shotUrl = (file: string) => `${import.meta.env.BASE_URL}screenshots/${file}?v=${SHOTS_VERSION}`
 
 export const navLinks = [
   { label: 'Home', href: '#home' },
