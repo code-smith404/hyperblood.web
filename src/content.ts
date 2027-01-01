@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '94 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '103 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -159,13 +159,13 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '07',
     title: 'Input',
-    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the device loop waits on /dev/input.',
+    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the seat offers a pointer and keyboard with focus enter events, and a replayed evdev stream drives the desktop. The device loop still waits on /dev/input.',
     state: 'active',
   },
   {
     n: '08',
     title: 'Desktop components',
-    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked; no input to open them yet.',
+    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input.',
     state: 'active',
   },
   {
@@ -183,8 +183,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '4,013', label: 'lines of Blood in native/' },
-  { value: '50', label: 'native unit tests' },
+  { value: '4,678', label: 'lines of Blood in native/' },
+  { value: '59', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '5 / 10', label: 'phases complete' },
 ] as const
@@ -196,20 +196,24 @@ export const nativeFacts = [
   'Committed shm buffers are composited and checked pixel-for-pixel in a PPM snapshot',
   'Headless benchmark idles at 4.3 MiB RSS and 0.00% CPU, against 11.8 MiB and 0.2% on wlroots',
   'A built-in 5×7 font draws the bar, launcher and notifications with no freetype, pango or cairo',
-  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop and no window rules yet',
+  'Layer exclusive zones reserve output space and toplevels are re-configured whenever a window or layer changes the tiling',
+  'A pure session state machine switches workspaces on Super+1..9, filters the launcher as you type and hit-tests bar pills and launcher rows',
+  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop (input is replayed), no wl_keyboard.keymap fd, no cross-client tiling or window rules yet',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 50 unit tests · lint · build · raw-wire socket client`
+# check · 59 unit tests · lint · build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
   { date: 'transport', note: 'recvmsg/sendmsg + SCM_RIGHTS' },
   { date: 'poll loop', note: '16 clients, non-blocking reads' },
   { date: 'wl_shm + render', note: 'mapped pools, composite, PPM snapshot' },
-  { date: 'shells', note: 'xdg_shell toplevels and layer-shell bar' },
+  { date: 'shells', note: 'toplevels, layer bar, exclusive zones + re-tiling' },
   { date: 'input + bench', note: 'evdev state machine, 4.3 MiB idle' },
   { date: 'desktop', note: 'bar, launcher, notices, screenshots' },
+  { date: 'session + seat', note: 'workspaces, launcher filter, clicks, pointer/keyboard focus' },
+  { date: 'exclusive zones', note: 'reserved edges + toplevel re-tiling' },
 ] as const
 
 export const shots = [
