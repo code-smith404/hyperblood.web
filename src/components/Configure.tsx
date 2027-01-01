@@ -53,7 +53,7 @@ export function Configure() {
     <section id="configuration" className="section-shell">
       <div className="container-page">
         <SectionHead
-          index="04"
+          index="05"
           label="Configuration"
           title={
             <>

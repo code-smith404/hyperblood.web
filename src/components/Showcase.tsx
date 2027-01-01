@@ -77,7 +77,7 @@ export function Showcase() {
       />
       <div className="container-page relative">
         <SectionHead
-          index="02"
+          index="03"
           label="Showcase"
           title={
             <>

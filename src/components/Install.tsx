@@ -26,7 +26,7 @@ export function Install() {
     <section id="installation" className="section-shell">
       <div className="container-page">
         <SectionHead
-          index="05"
+          index="06"
           label="Installation"
           title={
             <>

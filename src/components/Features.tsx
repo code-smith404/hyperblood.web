@@ -106,8 +106,12 @@ export function Features() {
               <p className="mt-4 flex items-start gap-2.5 text-sm leading-6 text-muted">
                 <Icon name="check" className="mt-1 size-4 shrink-0 text-ok" />
                 <span>
-                  44 <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout, keys,
-                  workspaces, the window table, layer placement and popup constraints.
+                  44 compositor <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout,
+                  keys, workspaces, the window table, layer placement and popup constraints — and the growing{' '}
+                  <a href="#native" className="text-accent-soft underline decoration-[#3f3f46] underline-offset-4 hover:text-ink">
+                    native core
+                  </a>{' '}
+                  adds 24 more.
                 </span>
               </p>
             </div>

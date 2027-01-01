@@ -49,6 +49,7 @@ src/
     Header.tsx             sticky nav, scroll progress, scroll-spy, mobile panel
     Hero.tsx               headline, subtitle, CTAs, command line, project facts, hero capture
     Features.tsx           six capability cards, the tiling preview + "How the two halves talk" flow
+    Native.tsx             native Blood rewrite status: ten-phase roadmap, live stats, test command
     MockDesktop.tsx        interactive CSS preview of the master-stack / two-window / fullscreen layouts
     Showcase.tsx           tabs, thumbnails and a keyboard-navigable full-size lightbox over the real screenshots
     Docs.tsx               README section links, default keymap, honest limits
@@ -77,6 +78,7 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 | --- | --- |
 | Features, keymap, limits, commands, requirements | [Hyperblood README](https://github.com/code-smith404/Hyperblood#readme) |
 | Documentation cards | Anchor links into that README |
+| Native rewrite section (phases, stats, test command) | `docs/native-migration.md` and `native/` in the Hyperblood repository |
 | Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720), each PNG stored next to a lossless `.webp` of the same pixels |
 | Logo and `og-image.png` | `logo.webp` and `artifacts/default-desktop.png` in the Hyperblood repository |
 | GitHub links, issues, source ZIP, version facts | The public repository itself — no download counts, stars or testimonials |

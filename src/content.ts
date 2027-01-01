@@ -43,6 +43,7 @@ export const shotWebp = (file: string) => shotBase(file.replace(/\.png$/, '.webp
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Features', href: '#features' },
+  { label: 'Native', href: '#native' },
   { label: 'Showcase', href: '#showcase' },
   { label: 'Docs', href: '#documentation' },
   { label: 'Config', href: '#configuration' },
@@ -50,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['wlroots 0.15', 'Blood', 'XWayland', '44 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '68 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -107,6 +108,102 @@ export const flow = [
     title: 'The bridge applies it',
     text: 'Blood calls back through the Hub extern service, one fn per C helper, into wlroots.',
   },
+] as const
+
+// ── Native rewrite ─────────────────────────────────────────────────────────
+// Sources: docs/native-migration.md and native/ in code-smith404/Hyperblood.
+// Keep every number and phase state in step with that file when the core moves.
+
+export const NATIVE_DOC_URL = `${REPO}/blob/main/docs/native-migration.md`
+export const NATIVE_DIR_URL = `${REPO}/tree/main/native`
+
+export type PhaseState = 'done' | 'active' | 'next'
+
+export const nativePhases: { n: string; title: string; text: string; state: PhaseState }[] = [
+  {
+    n: '01',
+    title: 'Dependency inventory',
+    text: 'Every runtime library, C file and generated header classified: forbidden, replaceable, or kept as a system interface.',
+    state: 'done',
+  },
+  {
+    n: '02',
+    title: 'Native architecture',
+    text: 'Module boundaries and the rule that no compositor behaviour lives behind FFI.',
+    state: 'done',
+  },
+  {
+    n: '03',
+    title: 'Wire codec + object table',
+    text: 'Message headers, strings, 24.8 fixed point, and a bounded per-client object table.',
+    state: 'done',
+  },
+  {
+    n: '04',
+    title: 'Transport + event loop',
+    text: 'Hand-written SCM_RIGHTS cmsg over recvmsg/sendmsg, a per-server mapping, and a poll loop serving 16 clients at once.',
+    state: 'done',
+  },
+  {
+    n: '05',
+    title: 'Core protocols',
+    text: 'wl_display, wl_registry, wl_compositor, wl_surface and wl_shm pools/buffers work; xdg_shell and layer_shell are next.',
+    state: 'active',
+  },
+  {
+    n: '06',
+    title: 'Backend + renderer',
+    text: 'DRM/KMS, GBM/EGL, damage tracking and frame callbacks, with a headless + pixman path.',
+    state: 'next',
+  },
+  {
+    n: '07',
+    title: 'Input',
+    text: 'evdev devices, XKB keymaps, seat and pointer/keyboard routing.',
+    state: 'next',
+  },
+  {
+    n: '08',
+    title: 'Desktop components',
+    text: 'Bar, launcher, notifications and screenshots as native Blood components.',
+    state: 'next',
+  },
+  {
+    n: '09',
+    title: 'Remove wlroots, Lua and bridge.c',
+    text: 'Gated on phases 4–7: the legacy compositor leaves once the native one replaces it.',
+    state: 'next',
+  },
+  {
+    n: '10',
+    title: 'Benchmarks and tuning',
+    text: 'Measured against the wlroots baseline: RSS, private memory and idle CPU.',
+    state: 'next',
+  },
+]
+
+export const nativeStats = [
+  { value: '1,252', label: 'lines of Blood in native/' },
+  { value: '24', label: 'native unit tests' },
+  { value: '0', label: 'lint findings' },
+  { value: '4 / 10', label: 'phases complete' },
+] as const
+
+export const nativeFacts = [
+  'No wlroots, libwayland-server, bridge.c or Lua in the target design',
+  'SCM_RIGHTS descriptors, control-message validation and wl_shm pools handled in Blood',
+  'One real client over a real socket in the test suite: registry, surface, sync, shm, two clients at once',
+  'Honest about what is missing: no renderer or input yet, so nothing paints on screen',
+] as const
+
+export const nativeTestBlock = `cd native && sh test/run.sh
+# check · 24 unit tests · lint · build · raw-wire socket client`
+
+export const nativeMilestone = [
+  { date: 'wire codec', note: 'framing and object table' },
+  { date: 'transport', note: 'recvmsg/sendmsg + SCM_RIGHTS' },
+  { date: 'poll loop', note: '16 clients, non-blocking reads' },
+  { date: 'wl_shm', note: 'pools, buffers, resize, fd ownership' },
 ] as const
 
 export const shots = [
@@ -443,6 +540,7 @@ export const repoFiles = [
   'main.blood',
   'tests.blood',
   'bridge.c',
+  'native/',
   'proto/gen.sh',
   'tools/',
 ] as const

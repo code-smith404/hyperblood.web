@@ -8,6 +8,7 @@ import { GitHubCta } from './components/GitHubCta'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Install } from './components/Install'
+import { Native } from './components/Native'
 import { Showcase } from './components/Showcase'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
       <main id="main" className="flex-1">
         <Hero />
         <Features />
+        <Native />
         <Showcase />
         <Docs />
         <Configure />

@@ -43,7 +43,7 @@ export function Docs() {
     <section id="documentation" className="section-shell">
       <div className="container-page">
         <SectionHead
-          index="03"
+          index="04"
           label="Documentation"
           title={
             <>

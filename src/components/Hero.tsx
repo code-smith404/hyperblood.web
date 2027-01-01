@@ -36,7 +36,8 @@ export function Hero() {
 
           <p className="mt-6 max-w-[35rem] text-[16.5px] leading-[1.75] text-muted sm:text-[17px]">
             HyperBlood is an open-source Wayland compositor project built for a modern Linux desktop experience —
-            tiling, layer-shell surfaces, popups and XWayland, with window-management policy written in Blood.
+            tiling, layer-shell surfaces, popups and XWayland, with window-management policy written in Blood. A
+            native Blood rewrite of the compositor is underway, layer by layer.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -155,7 +156,7 @@ export function Hero() {
           {(
             [
               ['code', 'Policy in Blood', 'layout · focus · workspaces'],
-              ['layers', 'wlroots 0.15', 'thin C plumbing'],
+              ['layers', 'Native rewrite', 'wl_shm · SCM_RIGHTS landed'],
               ['layout', '9 workspaces', 'SUPER + 1…9'],
               ['x11', 'XWayland', 'X11 windows tile and maximize'],
             ] as const
