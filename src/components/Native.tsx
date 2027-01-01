@@ -41,7 +41,7 @@ export function Native() {
               Replacing wlroots, <span className="text-muted">one layer at a time.</span>
             </>
           }
-          text="The goal is a HyperBlood whose Wayland server, rendering and window management are written in Blood, with wlroots, bridge.c and Lua gone. The native core grows beside the working compositor in native/ — every phase is compiled, tested and recorded before the next one starts."
+          text="The goal is a HyperBlood whose Wayland server, rendering and window management are written in Blood, with wlroots and bridge.c gone (Lua 5.4 is already removed). The native core grows beside the working compositor in native/ — every phase is compiled, tested and recorded before the next one starts."
         />
 
         <div className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr]">
@@ -116,7 +116,7 @@ export function Native() {
                 <Icon name="spark" className="mt-0.5 size-4 shrink-0 text-accent-bright" />
                 <p className="text-[13px] leading-6 text-muted">
                   <span className="font-medium text-ink">How the switch happens.</span> The two run side by side until
-                  the native server covers the backend, input and shell protocols; then wlroots, Lua and bridge.c leave
+                  the native server covers the backend, input and shell protocols; then wlroots and bridge.c leave
                   in one change, and the installer stops asking for wlroots headers.
                 </p>
               </div>

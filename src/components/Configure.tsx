@@ -1,8 +1,6 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
 import {
   configActions,
   configDocsUrl,
-  configLuaBlock,
   configNotes,
   configPaths,
   configPlainBlock,
@@ -13,41 +11,20 @@ import { Icon } from './Icons'
 import { useReveal } from './Reveal'
 import { SectionHead } from './SectionHead'
 
-const formats = [
-  {
-    id: 'plain',
-    label: 'Plain',
-    file: '~/.config/hyprblood/config',
-    note: 'key = value · max 64 binds',
-    code: configPlainBlock,
-  },
-  {
-    id: 'lua',
-    label: 'Lua 5.4',
-    file: '~/.config/hyprblood/config.lua',
-    note: 'loops · locals · os.getenv',
-    code: configLuaBlock,
-  },
-] as const
+const format = {
+  id: 'plain',
+  label: 'Plain',
+  file: '~/.config/hyprblood/config',
+  note: 'key = value · max 64 binds',
+  code: configPlainBlock,
+} as const
 
 export function Configure() {
-  const [activeFormat, setActiveFormat] = useState<'plain' | 'lua'>('plain')
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-  const current = formats.find((f) => f.id === activeFormat) ?? formats[0]
   const pathsRef = useReveal<HTMLDivElement>()
   const codeRef = useReveal<HTMLDivElement>(80)
   const actionsRef = useReveal<HTMLDivElement>()
   const notesRef = useReveal<HTMLDivElement>(80)
   const startRef = useReveal<HTMLDivElement>()
-
-  function onTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, i: number) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return
-    e.preventDefault()
-    const next =
-      e.key === 'Home' ? 0 : e.key === 'End' ? formats.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + formats.length) % formats.length
-    setActiveFormat(formats[next].id)
-    tabRefs.current[next]?.focus()
-  }
 
   return (
     <section id="configuration" className="section-shell">
@@ -57,19 +34,17 @@ export function Configure() {
           label="Configuration"
           title={
             <>
-              Make it yours. <span className="text-muted">One file, plain or Lua.</span>
+              Make it yours. <span className="text-muted">One plain file.</span>
             </>
           }
-          text="A config file sets the gaps, keyboard, startup commands and every keybinding. Write it as plain key = value lines or as a Lua 5.4 script — both reach the same actions, and a Lua error never leaves you without a desktop."
+          text="A config file sets the gaps, keyboard, startup commands and every keybinding, one key = value per line. It is parsed in Blood (config.blood); no Lua runtime is involved."
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
           <div ref={pathsRef} className="min-w-0">
             <h3 className="font-display text-xl font-bold tracking-tight text-ink">Where the config lives</h3>
             <p className="mt-2 max-w-[62ch] text-sm leading-6 text-muted">
-              The first file that exists is read at startup and on reload. The search ends at the first hit, and{' '}
-              <code className="font-mono text-[12.5px] text-[#d4d4d8]">config.lua</code> wins over a plain{' '}
-              <code className="font-mono text-[12.5px] text-[#d4d4d8]">config</code> beside it.
+              The first file that exists is read at startup and on reload. The search ends at the first hit.
             </p>
             <ol className="card mt-4 divide-y divide-line overflow-hidden">
               {configPaths.map((entry) => (
@@ -91,9 +66,9 @@ export function Configure() {
               <Icon name="alert" className="mt-1 size-4 shrink-0 text-accent" />
               <p>
                 With no config file at all, hyprblood uses its built-in keymap and starts its own bar and wallpaper from{' '}
-                <code className="font-mono text-[12.5px] text-ink">defaults/</code>. A config file — plain or Lua —
+                <code className="font-mono text-[12.5px] text-ink">defaults/</code>. A config file
                 replaces the whole keymap and takes over the session, so add{' '}
-                <code className="font-mono text-[12.5px] text-ink">exec_once</code> lines if you want the bar, wallpaper
+                <code className="font-mono text-[12.5px] text-ink">exec-once</code> lines if you want the bar, wallpaper
                 or an app at login.
               </p>
             </div>
@@ -116,51 +91,16 @@ export function Configure() {
                 <i />
                 <i />
               </span>
-              <span className="truncate font-mono text-[11.5px] text-muted">{current.file}</span>
-              <span className="ml-auto hidden shrink-0 font-mono text-[10.5px] text-dim sm:inline">{current.note}</span>
+              <span className="truncate font-mono text-[11.5px] text-muted">{format.file}</span>
+              <span className="ml-auto hidden shrink-0 font-mono text-[10.5px] text-dim sm:inline">{format.note}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-b border-line bg-[#0d0d10] px-3 py-2">
-              <div role="tablist" aria-label="Config format" className="flex items-center gap-1">
-                {formats.map((format, i) => {
-                  const selected = format.id === activeFormat
-                  return (
-                    <button
-                      key={format.id}
-                      ref={(el) => {
-                        tabRefs.current[i] = el
-                      }}
-                      type="button"
-                      role="tab"
-                      id={`config-tab-${format.id}`}
-                      aria-selected={selected}
-                      aria-controls="config-code"
-                      tabIndex={selected ? 0 : -1}
-                      onClick={() => setActiveFormat(format.id)}
-                      onKeyDown={(e) => onTabKeyDown(e, i)}
-                      className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 font-mono text-[11.5px] font-medium transition-colors ${
-                        selected
-                          ? 'bg-card-hi text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
-                          : 'text-muted hover:bg-card hover:text-ink'
-                      }`}
-                    >
-                      {selected && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
-                      {format.label}
-                    </button>
-                  )
-                })}
-              </div>
-              <CopyButton text={current.code} />
+            <div className="flex items-center justify-end gap-3 border-b border-line bg-[#0d0d10] px-3 py-2">
+              <CopyButton text={format.code} />
             </div>
 
-            <div
-              id="config-code"
-              role="tabpanel"
-              aria-labelledby={`config-tab-${current.id}`}
-              tabIndex={0}
-              className="focus-visible:outline-offset-[-4px]"
-            >
-              <CodeBlock code={current.code} title={current.label} header={false} />
+            <div id="config-code" className="focus-visible:outline-offset-[-4px]">
+              <CodeBlock code={format.code} title={format.label} header={false} />
             </div>
           </div>
         </div>
@@ -174,14 +114,14 @@ export function Configure() {
                 Begin with the defaults
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted">
-                <code className="font-mono text-[12.5px] text-[#d4d4d8]">defaults/config.lua</code> is the built-in
-                keymap written as a commented Lua script. Copy it, trim what you do not need, reload.
+                <code className="font-mono text-[12.5px] text-[#d4d4d8]">defaults/config</code> is the built-in
+                keymap written as a commented plain file. Copy it, trim what you do not need, reload.
               </p>
               <ul className="mt-5 space-y-2.5 border-t border-line pt-4 text-[13.5px] leading-6 text-[#d4d4d8]">
                 {[
-                  'Globals: gaps (0..64), kb_layout, kb_variant, kb_options, kb_repeat = { rate, delay }',
-                  'bind(line) or bind(mods, key, action[, argument]), up to 64 bindings',
-                  'exec_once(command), up to 8 startup commands',
+                  'Globals: gaps (0..64), kb_layout, kb_variant, kb_options, kb_repeat (rate and delay)',
+                  'bind = MODS, KEY, ACTION [arg], up to 64 bindings',
+                  'exec-once = command, up to 8 startup commands',
                   'HYPRBLOOD_DEFAULTS is exported to every spawned command and points at defaults/',
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2.5">

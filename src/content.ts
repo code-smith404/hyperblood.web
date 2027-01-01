@@ -171,8 +171,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '09',
     title: 'Remove wlroots, Lua and bridge.c',
-    text: 'Gated on phases 4–7: the legacy compositor leaves once the native one replaces it.',
-    state: 'next',
+    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. wlroots and bridge.c leave once the native server replaces the backend and input.',
+    state: 'active',
   },
   {
     n: '10',
@@ -190,7 +190,8 @@ export const nativeStats = [
 ] as const
 
 export const nativeFacts = [
-  'No wlroots, libwayland-server, bridge.c or Lua in the target design',
+  'Lua 5.4 removed from the compositor, bridge, build and defaults; config is plain key = value, parsed in Blood',
+  'No wlroots, libwayland-server or bridge.c in the target design',
   'SCM_RIGHTS transport, wl_shm pools and mapping, xdg_shell, layer_shell and evdev input state handled in Blood',
   'Committed shm buffers are composited and checked pixel-for-pixel in a PPM snapshot',
   'Headless benchmark idles at 4.3 MiB RSS and 0.00% CPU, against 11.8 MiB and 0.2% on wlroots',
@@ -328,7 +329,7 @@ export const requirements: { label: string; value: string; code?: boolean; href?
   { label: 'Compositor', value: 'wlroots 0.15 — the Debian/Ubuntu package, or 0.15.1 built from source elsewhere' },
   { label: 'Protocols', value: 'wayland-protocols and wayland-scanner' },
   { label: 'Language', value: 'The Blood toolchain on your PATH', href: BLOOD_URL },
-  { label: 'Config', value: 'liblua5.4-dev — Lua 5.4 runs config.lua', code: false },
+  { label: 'Config', value: 'Plain key = value file, parsed in Blood — no Lua dependency', code: false },
 ]
 
 export const optionalTools = [
@@ -350,7 +351,7 @@ export const installBlocks: { n: string; title: string; note: string; code: stri
     title: 'Dependencies',
     note: 'Debian / Ubuntu · wlroots 0.15',
     code: `sudo apt-get install -y clang-16 libwlroots-dev libwayland-dev libxkbcommon-dev \\
-    wayland-protocols libdrm-dev libpixman-1-dev liblua5.4-dev`,
+    wayland-protocols libdrm-dev libpixman-1-dev`,
   },
   {
     n: '02',
@@ -365,7 +366,7 @@ cd Hyperblood`,
     note: 'Blood toolchain on PATH',
     code: `export BLOOD_CC=clang-16
 ./proto/gen.sh          # once; needs wayland-scanner + wayland-protocols
-blood test              # 44 cases: layout, keys, config, Lua, workspaces, layers, popups
+blood test              # 44 cases: layout, keys, config, workspaces, layers, popups
 blood check && blood lint
 blood build             # produces ./hyprblood`,
   },
@@ -422,17 +423,12 @@ export const configPaths = [
   {
     n: '1',
     path: '$HYPRBLOOD_CONFIG',
-    note: 'A path to any file. A name ending in .lua is read as Lua, anything else as the plain format.',
+    note: 'A path to any file, read as the plain key = value format.',
   },
   {
     n: '2',
-    path: '$XDG_CONFIG_HOME/hyprblood/config.lua',
-    note: 'Lua 5.4 script — wins over a plain config file in the same folder. Defaults to ~/.config.',
-  },
-  {
-    n: '3',
     path: '$XDG_CONFIG_HOME/hyprblood/config',
-    note: 'Plain key = value file, read when no config.lua exists.',
+    note: 'Read at startup and on reload. Defaults to ~/.config when XDG_CONFIG_HOME is unset.',
   },
 ] as const
 
@@ -462,34 +458,9 @@ bind = SUPER SHIFT, 1, movetoworkspace 1
 bind = SUPER SHIFT, R, reload
 bind = ALT, Tab, focus next`
 
-export const configLuaBlock = `-- ~/.config/hyprblood/config.lua — run by Lua 5.4, reloaded on save
-gaps = 12
-kb_layout = "us"
-kb_repeat = { 40, 300 }                 -- rate (keys/s), delay (ms)
-
-exec_once("swaybg -i " .. os.getenv("HOME") .. "/wall.png")
-exec_once("waybar")
-
-bind("SUPER", "Return", "spawn", "foot")
-bind("SUPER", "D", "spawn", 'sh "$HYPRBLOOD_DEFAULTS/wofi.sh"')   -- themed launcher
-bind("SUPER", "Q", "close")
-bind("SUPER, Shift+J, swap next")       -- or one Hyprland-style string
-
--- variables, loops and helper functions are ordinary Lua
-local desktop = { "foot", "foot -e htop", "wofi --show drun" }
-for i, cmd in ipairs(desktop) do
-  bind("SUPER", tostring(i), "workspace " .. i)
-end
-for n = 1, 9 do
-  bind("SUPER SHIFT", tostring(n), "movetoworkspace " .. n)
-end
-
--- a Lua error is logged with its line and the session falls back to the
--- built-in defaults and default look instead of failing`
-
-export const configStartBlock = `# the complete default keymap, written as Lua
+export const configStartBlock = `# the complete default keymap, plain key = value
 mkdir -p ~/.config/hyprblood
-cp defaults/config.lua ~/.config/hyprblood/config.lua
+cp defaults/config ~/.config/hyprblood/config
 
 # optional terminal themes the screenshots use
 cp defaults/foot/foot.ini ~/.config/foot/
@@ -515,7 +486,7 @@ export const configActions: { action: string; text: string }[] = [
 export const configNotes: { title: string; text: string }[] = [
   {
     title: 'The default look is a fallback',
-    text: 'With no config file hyprblood uses the built-in keymap and starts its own bar and wallpaper from defaults/. The moment a config file exists — plain or Lua — it replaces the whole keymap and takes over the session, so add exec_once lines if you still want a bar, wallpaper or terminal.',
+    text: 'With no config file hyprblood uses the built-in keymap and starts its own bar and wallpaper from defaults/. The moment a config file exists it replaces the whole keymap and takes over the session, so add exec-once lines if you still want a bar, wallpaper or terminal.',
   },
   {
     title: 'Keys and modifiers',
@@ -531,7 +502,11 @@ export const configNotes: { title: string; text: string }[] = [
   },
   {
     title: 'What happens to bad lines',
-    text: 'In the plain format unknown or malformed lines are skipped and counted without dropping the rest of the file. In config.lua a syntax or runtime error is logged as hyprblood: config.lua: <message> and the session falls back to the built-in defaults plus the default look.',
+    text: 'Unknown or malformed lines are skipped and counted without dropping the rest of the file. A missing or unreadable file keeps the current settings on reload, and a first start with no file uses the built-in defaults.',
+  },
+  {
+    title: 'Lua config is gone',
+    text: 'Lua 5.4 was removed in native migration phase 9, so config.lua is no longer read. Rename it to config and write plain key = value lines; the parser lives in config.blood.',
   },
 ]
 
