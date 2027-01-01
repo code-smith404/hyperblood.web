@@ -6,8 +6,10 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#090909" />
     <title>Page not found — HyperBlood</title>
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <link rel="icon" type="image/png" href="/logo.png" sizes="512x512" />
     <style>
       :root {
         color-scheme: dark;
@@ -46,10 +48,8 @@
       .brand img {
         width: 2rem;
         height: 2rem;
-        border-radius: 9px;
-        background: #fff;
         object-fit: contain;
-        box-shadow: 0 8px 24px -8px rgba(220, 38, 38, 0.7);
+        filter: drop-shadow(0 6px 16px rgba(220, 38, 38, 0.35));
       }
       .brand span {
         color: #dc2626;
@@ -119,7 +119,7 @@
   <body>
     <main>
       <a class="brand" href="/" aria-label="HyperBlood — home">
-        <img src="/favicon.png" alt="" width="32" height="32" />
+        <img src="/logo.webp" alt="" width="32" height="32" class="mark" />
         HyperBlood<span>.</span>
       </a>
 

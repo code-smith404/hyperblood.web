@@ -39,7 +39,11 @@ opened from a local static server.
 index.html                 HTML shell: title, description, Open Graph / Twitter tags, JSON-LD, noscript fallback
 public/                    copied to dist/ as-is
   screenshots/             real captures from the compositor (see "Content sources")
-  logo.webp, og-image.png, favicon.*, apple-touch-icon.png, robots.txt, giscus-theme.css (comment widget theme)
+  logo.png                 the official mark, byte-for-byte from artifacts/branding/logo.png (512×512 RGBA)
+  logo.webp                the same image as WebP q95 with alpha, what the page actually loads
+  og-image.png             social card generated from that mark: 1280×720, brand canvas, no text
+  favicon.ico, favicon.png, favicon-32.png, apple-touch-icon.png   sized from the same file
+  robots.txt, giscus-theme.css (comment widget theme)
   404.html                 self-contained "page not found" page used by Static Web Server
 src/
   content.ts               every fact, link, command, caption and the keymap on the page
@@ -80,7 +84,8 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 | Documentation cards | Anchor links into that README |
 | Native rewrite section (phases, stats, test command) | `docs/native-migration.md` and `native/` in the Hyperblood repository |
 | Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720), each PNG stored next to a lossless `.webp` of the same pixels |
-| Logo and `og-image.png` | `logo.webp` and `artifacts/default-desktop.png` in the Hyperblood repository |
+| Logo | `artifacts/branding/logo.png` in the Hyperblood repository, copied here unchanged; every other size is a Lanczos scale of it |
+| `og-image.png` | generated from that mark, not a screenshot: the logo centred on the site canvas colour |
 | GitHub links, issues, source ZIP, version facts | The public repository itself — no download counts, stars or testimonials |
 
 If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
@@ -217,7 +222,7 @@ and `dist/` is committed and pushed. `app.yaml` in the repository is applied on 
 | Files | Cache-Control | Why |
 | --- | --- | --- |
 | `/assets/*` (hashed JS, CSS, fonts) | `public, max-age=31536000, immutable` | Vite changes the file name on every build |
-| `/screenshots/*`, `/logo.webp`, icons, `og-image.png` | `public, max-age=86400` | names stay the same between deploys, so keep stale copies short |
+| `/screenshots/*`, `/logo.*`, icons, `og-image.png` | `public, max-age=86400` | names stay the same between deploys, so keep stale copies short |
 | everything else — HTML, `robots.txt`, 404 responses | `no-cache` | a new deploy is picked up on the next visit |
 
 If you later rename or replace an image and want the edge to forget it immediately, run `wasmer app cdn purge`

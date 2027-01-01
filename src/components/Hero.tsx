@@ -1,6 +1,7 @@
 import { REPO, heroFacts, quickInstallBlock, quickInstallScriptUrl, shotUrl, shotWebp, shots } from '../content'
 import { CopyButton } from './CodeBlock'
 import { Icon } from './Icons'
+import { Logo } from './Logo'
 import { useReveal } from './Reveal'
 
 const heroShot = shots[0]
@@ -21,6 +22,8 @@ export function Hero() {
 
       <div className="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100dvh-4.75rem)] lg:grid-cols-[1fr_1.06fr] lg:gap-14 lg:pt-16 lg:pb-20">
         <div className="min-w-0">
+          <Logo size="hero" alt="HyperBlood" className="mb-7" />
+
           <p className="inline-flex items-center gap-2.5 rounded-full border border-[#3d2020] bg-[#170e0e]/80 px-3.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.16em] text-accent-soft uppercase backdrop-blur">
             <span aria-hidden="true" className="animate-pulse-dot size-1.5 rounded-full bg-accent" />
             Open source · Wayland compositor
