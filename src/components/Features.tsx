@@ -111,7 +111,7 @@ export function Features() {
                   <a href="#native" className="text-accent-soft underline decoration-[#3f3f46] underline-offset-4 hover:text-ink">
                     native core
                   </a>{' '}
-                  adds 40 more.
+                  adds 50 more.
                 </span>
               </p>
             </div>

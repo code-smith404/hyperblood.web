@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '84 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '94 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -165,8 +165,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '08',
     title: 'Desktop components',
-    text: 'Bar, launcher, notifications and screenshots as native Blood components.',
-    state: 'next',
+    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked; no input to open them yet.',
+    state: 'active',
   },
   {
     n: '09',
@@ -183,8 +183,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '3,005', label: 'lines of Blood in native/' },
-  { value: '40', label: 'native unit tests' },
+  { value: '4,013', label: 'lines of Blood in native/' },
+  { value: '50', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '5 / 10', label: 'phases complete' },
 ] as const
@@ -194,11 +194,12 @@ export const nativeFacts = [
   'SCM_RIGHTS transport, wl_shm pools and mapping, xdg_shell, layer_shell and evdev input state handled in Blood',
   'Committed shm buffers are composited and checked pixel-for-pixel in a PPM snapshot',
   'Headless benchmark idles at 4.3 MiB RSS and 0.00% CPU, against 11.8 MiB and 0.2% on wlroots',
+  'A built-in 5×7 font draws the bar, launcher and notifications with no freetype, pango or cairo',
   'Honest about what is missing: no DRM/KMS device, no /dev/input device loop and no window rules yet',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 40 unit tests · lint · build · raw-wire socket client`
+# check · 50 unit tests · lint · build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -207,6 +208,7 @@ export const nativeMilestone = [
   { date: 'wl_shm + render', note: 'mapped pools, composite, PPM snapshot' },
   { date: 'shells', note: 'xdg_shell toplevels and layer-shell bar' },
   { date: 'input + bench', note: 'evdev state machine, 4.3 MiB idle' },
+  { date: 'desktop', note: 'bar, launcher, notices, screenshots' },
 ] as const
 
 export const shots = [
