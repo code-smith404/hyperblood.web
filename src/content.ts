@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '103 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '104 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -159,13 +159,13 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '07',
     title: 'Input',
-    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the seat offers a pointer and keyboard with focus enter events, and a replayed evdev stream drives the desktop. The device loop still waits on /dev/input.',
+    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the seat sends the us keymap over a memfd and moves pointer/keyboard focus between clients with enter and leave, and a replayed evdev stream drives the desktop. Routing keys from a device still waits on /dev/input.',
     state: 'active',
   },
   {
     n: '08',
     title: 'Desktop components',
-    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input.',
+    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input. Tiling is shared: windows from every client sit in one strip and re-configure as the set changes.',
     state: 'active',
   },
   {
@@ -183,8 +183,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '4,678', label: 'lines of Blood in native/' },
-  { value: '59', label: 'native unit tests' },
+  { value: '5,043', label: 'lines of Blood in native/' },
+  { value: '60', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '5 / 10', label: 'phases complete' },
 ] as const
@@ -197,12 +197,14 @@ export const nativeFacts = [
   'Headless benchmark idles at 4.3 MiB RSS and 0.00% CPU, against 11.8 MiB and 0.2% on wlroots',
   'A built-in 5×7 font draws the bar, launcher and notifications with no freetype, pango or cairo',
   'Layer exclusive zones reserve output space and toplevels are re-configured whenever a window or layer changes the tiling',
+  'wl_keyboard.keymap carries the us keymap in an SCM_RIGHTS memfd, and focus moves between clients with pointer/keyboard enter and leave',
+  'Windows of every connected client share one tiling strip, ordered by acceptance and creation so columns never shuffle',
   'A pure session state machine switches workspaces on Super+1..9, filters the launcher as you type and hit-tests bar pills and launcher rows',
-  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop (input is replayed), no wl_keyboard.keymap fd, no cross-client tiling or window rules yet',
+  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop (input is replayed), keys not yet routed from a real device, no window rules yet',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 59 unit tests · lint · build · raw-wire socket client`
+# check · 60 unit tests · lint · build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -214,6 +216,7 @@ export const nativeMilestone = [
   { date: 'desktop', note: 'bar, launcher, notices, screenshots' },
   { date: 'session + seat', note: 'workspaces, launcher filter, clicks, pointer/keyboard focus' },
   { date: 'exclusive zones', note: 'reserved edges + toplevel re-tiling' },
+  { date: 'keymap + focus', note: 'wl_keyboard.keymap fd, enter/leave, cross-client strip' },
 ] as const
 
 export const shots = [
