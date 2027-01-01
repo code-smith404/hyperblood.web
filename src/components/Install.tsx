@@ -252,7 +252,7 @@ export function Install() {
               <p className="mt-3 text-[13px] leading-6 text-dim">
                 Build the test clients with{' '}
                 <code className="font-mono text-[12.5px] text-[#c9c9d1]">sh tools/build.sh</code> to drive pointer grabs
-                (vpointer), layer surfaces (vlayer) and window popups (vwin).
+                and keypresses (vpointer), layer surfaces (vlayer) and window popups (vwin).
               </p>
             </div>
             <div className="mt-auto border-t border-line bg-[#0a0a0c]">

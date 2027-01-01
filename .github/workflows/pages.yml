@@ -19,6 +19,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # "pages" tells the deploy job whether this repository actually has Pages
+    # switched on, so a repository without it builds but does not fail.
+    outputs:
+      pages: ${{ steps.probe.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -30,20 +34,32 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # enablement: true asks GitHub to switch Pages on (Source: GitHub Actions)
-      # the first time this runs, so no manual setting is needed when the
-      # workflow token is allowed to do it. If that step fails with a
-      # permissions error, set Settings -> Pages -> Source to "GitHub Actions"
-      # once and re-run this workflow.
+      # Publishing to Pages needs the site to exist first (Settings -> Pages ->
+      # Source: GitHub Actions). Until then GET /pages answers 404 and the deploy
+      # steps would fail the whole run, so probe once and gate the publish half.
+      # The build still runs, so a broken build still turns the workflow red.
+      - id: probe
+        name: Check whether GitHub Pages is enabled
+        run: |
+          if curl -sf -o /dev/null \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pages"; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=GitHub Pages is not enabled::Turn it on under Settings -> Pages -> Source: GitHub Actions and re-run this workflow. The build passed; only the publish step was skipped."
+          fi
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        if: steps.probe.outputs.enabled == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.probe.outputs.enabled == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

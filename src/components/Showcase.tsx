@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { REPO, shotUrl, shots } from '../content'
+import { REPO, shotUrl, shotWebp, shots } from '../content'
 import { Icon } from './Icons'
 import { useReveal } from './Reveal'
 import { SectionHead } from './SectionHead'
@@ -114,16 +114,18 @@ export function Showcase() {
                 </div>
               ) : (
                 <>
-                  <img
-                    key={shot.file}
-                    src={shotUrl(shot.file)}
-                    alt={shot.alt}
-                    width={1280}
-                    height={720}
-                    decoding="async"
-                    onError={() => setFailed((list) => [...list, shot.file])}
-                    className="absolute inset-0 size-full object-contain"
-                  />
+                  <picture key={shot.file} className="absolute inset-0 block">
+                    <source srcSet={shotWebp(shot.file)} type="image/webp" />
+                    <img
+                      src={shotUrl(shot.file)}
+                      alt={shot.alt}
+                      width={1280}
+                      height={720}
+                      decoding="async"
+                      onError={() => setFailed((list) => [...list, shot.file])}
+                      className="size-full object-contain"
+                    />
+                  </picture>
                   <button
                     type="button"
                     onClick={openLightbox}
@@ -198,17 +200,20 @@ export function Showcase() {
                   }`}
                 >
                   <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-[#0a0a0c]">
-                    <img
-                      src={shotUrl(s.file)}
-                      alt=""
-                      width={1280}
-                      height={720}
-                      loading="lazy"
-                      decoding="async"
-                      className={`size-full object-cover transition-opacity duration-200 ${
-                        selected ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'
-                      }`}
-                    />
+                    <picture className="block size-full">
+                      <source srcSet={shotWebp(s.file)} type="image/webp" />
+                      <img
+                        src={shotUrl(s.file)}
+                        alt=""
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        className={`size-full object-cover transition-opacity duration-200 ${
+                          selected ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'
+                        }`}
+                      />
+                    </picture>
                   </span>
                   <span className="flex items-center gap-1.5 px-1 pb-0.5">
                     {selected && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
@@ -250,13 +255,16 @@ export function Showcase() {
           </div>
 
           <div className="flex min-h-0 flex-1 items-center justify-center" onClick={(e) => e.stopPropagation()}>
-            <img
-              src={shotUrl(shot.file)}
-              alt={shot.alt}
-              width={1280}
-              height={720}
-              className="max-h-full max-w-full rounded-xl border border-line object-contain shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]"
-            />
+            <picture className="block max-h-full max-w-full">
+              <source srcSet={shotWebp(shot.file)} type="image/webp" />
+              <img
+                src={shotUrl(shot.file)}
+                alt={shot.alt}
+                width={1280}
+                height={720}
+                className="max-h-full max-w-full rounded-xl border border-line object-contain shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]"
+              />
+            </picture>
           </div>
 
           <div className="flex items-center justify-between gap-3 px-1 pt-3" onClick={(e) => e.stopPropagation()}>

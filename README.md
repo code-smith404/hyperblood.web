@@ -77,11 +77,18 @@ Nothing on the page is invented; `src/content.ts` is the one place to edit copy.
 | --- | --- |
 | Features, keymap, limits, commands, requirements | [Hyperblood README](https://github.com/code-smith404/Hyperblood#readme) |
 | Documentation cards | Anchor links into that README |
-| Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720) |
+| Screenshots in `public/screenshots/` | `artifacts/` in the Hyperblood repository (grim, headless output, 1280×720), each PNG stored next to a lossless `.webp` of the same pixels |
 | Logo and `og-image.png` | `logo.webp` and `artifacts/default-desktop.png` in the Hyperblood repository |
 | GitHub links, issues, source ZIP, version facts | The public repository itself — no download counts, stars or testimonials |
 
 If a command or limit changes in the compositor, update `src/content.ts`, run `pnpm build`, and commit `dist/`
+
+When a capture is replaced, write its WebP companion as well — `<picture>` serves the WebP and keeps
+the PNG as the fallback, so a missing `.webp` silently costs the 76% size win:
+
+```sh
+python3 -c "from PIL import Image; Image.open('public/screenshots/x.png').convert('RGB').save('public/screenshots/x.webp', 'WEBP', lossless=True, method=6)"
+```
 together with the source change.
 
 ## Comments

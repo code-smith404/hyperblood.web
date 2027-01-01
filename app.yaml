@@ -2,6 +2,7 @@ kind: wasmer.io/App.v0
 name: hyperblood
 owner: code-smith404
 package: .
-capabilities:
-  cdn_cache:
-    enabled: true
+# No cdn_cache capability on purpose. With it enabled the edge cached "/" for a
+# day and replaced the origin's Cache-Control: no-cache, so a new deploy stayed
+# invisible until the entry expired. Without it, settings/config.toml decides:
+# HTML revalidates, /assets/** is immutable for a year.

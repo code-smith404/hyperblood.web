@@ -17,7 +17,7 @@ function DocCard({ doc, delay }: { doc: (typeof docLinks)[number]; delay: number
           <span className="grid size-10 place-items-center rounded-lg border border-line bg-[#0d0d10] text-muted transition-colors duration-200 group-hover:border-[#3d2020] group-hover:text-accent-soft">
             <Icon name={doc.icon} className="size-[19px]" />
           </span>
-          <span className="truncate font-mono text-[10.5px] tracking-wide text-[#6b6b74]">{doc.tag}</span>
+          <span className="truncate font-mono text-[10.5px] tracking-wide text-dim">{doc.tag}</span>
         </div>
         <h3 className="mt-4 font-display text-[17px] leading-snug font-bold tracking-[-0.01em] text-ink">
           {doc.title}

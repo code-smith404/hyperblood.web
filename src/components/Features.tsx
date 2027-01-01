@@ -28,7 +28,7 @@ function FeatureCard({
         <span className="grid size-11 place-items-center rounded-xl border border-[#3a2020] bg-[linear-gradient(160deg,#1e1212,#141014)] text-accent-soft transition-colors duration-200 group-hover:text-accent-bright">
           <Icon name={icon} className="size-[21px]" />
         </span>
-        <span className="mt-1 font-mono text-[10.5px] tracking-wide text-[#5c5c66]">{file}</span>
+        <span className="mt-1 font-mono text-[10.5px] tracking-wide text-dim">{file}</span>
       </div>
       <h3 className="mt-5 font-display text-[19px] leading-snug font-bold tracking-[-0.015em] text-ink">{title}</h3>
       <p className="mt-2.5 text-[14.5px] leading-[1.7] text-muted">{text}</p>
@@ -106,7 +106,7 @@ export function Features() {
               <p className="mt-4 flex items-start gap-2.5 text-sm leading-6 text-muted">
                 <Icon name="check" className="mt-1 size-4 shrink-0 text-ok" />
                 <span>
-                  43 <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout, keys,
+                  44 <span className="font-mono text-[13px] text-ink">blood test</span> cases cover layout, keys,
                   workspaces, the window table, layer placement and popup constraints.
                 </span>
               </p>

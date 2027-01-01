@@ -1,4 +1,4 @@
-import { REPO, heroFacts, quickInstallBlock, quickInstallScriptUrl, shotUrl, shots } from '../content'
+import { REPO, heroFacts, quickInstallBlock, quickInstallScriptUrl, shotUrl, shotWebp, shots } from '../content'
 import { CopyButton } from './CodeBlock'
 import { Icon } from './Icons'
 import { useReveal } from './Reveal'
@@ -118,15 +118,18 @@ export function Hero() {
               </div>
 
               <div className="relative overflow-hidden">
-                <img
-                  src={shotUrl(heroShot.file)}
-                  alt={heroShot.alt}
-                  width={1280}
-                  height={720}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
-                />
+                <picture className="block">
+                  <source srcSet={shotWebp(heroShot.file)} type="image/webp" />
+                  <img
+                    src={shotUrl(heroShot.file)}
+                    alt={heroShot.alt}
+                    width={1280}
+                    height={720}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
+                  />
+                </picture>
               </div>
               <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-[#0d0d10] px-4 py-2.5">
                 <span className="font-mono text-[10px] tracking-wide text-dim">
