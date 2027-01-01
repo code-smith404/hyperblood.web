@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '78 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '84 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -159,8 +159,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '07',
     title: 'Input',
-    text: 'evdev devices, XKB keymaps, seat and pointer/keyboard routing.',
-    state: 'next',
+    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the device loop waits on /dev/input.',
+    state: 'active',
   },
   {
     n: '08',
@@ -177,27 +177,28 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '10',
     title: 'Benchmarks and tuning',
-    text: 'Measured against the wlroots baseline: RSS, private memory and idle CPU.',
-    state: 'next',
+    text: 'Headless benchmark: 4.3 MiB idle RSS (baseline 11.8), 0.00% idle CPU and 141 full 1280×720 frames/s; hardware paths and tuning still open.',
+    state: 'active',
   },
 ]
 
 export const nativeStats = [
-  { value: '2,732', label: 'lines of Blood in native/' },
-  { value: '34', label: 'native unit tests' },
+  { value: '3,005', label: 'lines of Blood in native/' },
+  { value: '40', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '5 / 10', label: 'phases complete' },
 ] as const
 
 export const nativeFacts = [
   'No wlroots, libwayland-server, bridge.c or Lua in the target design',
-  'SCM_RIGHTS transport, wl_shm pools and mapping, xdg_shell and layer_shell handled in Blood',
+  'SCM_RIGHTS transport, wl_shm pools and mapping, xdg_shell, layer_shell and evdev input state handled in Blood',
   'Committed shm buffers are composited and checked pixel-for-pixel in a PPM snapshot',
-  'Honest about what is missing: no DRM/KMS device, no input backend and no window rules yet',
+  'Headless benchmark idles at 4.3 MiB RSS and 0.00% CPU, against 11.8 MiB and 0.2% on wlroots',
+  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop and no window rules yet',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 34 unit tests · lint · build · raw-wire socket client`
+# check · 40 unit tests · lint · build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -205,6 +206,7 @@ export const nativeMilestone = [
   { date: 'poll loop', note: '16 clients, non-blocking reads' },
   { date: 'wl_shm + render', note: 'mapped pools, composite, PPM snapshot' },
   { date: 'shells', note: 'xdg_shell toplevels and layer-shell bar' },
+  { date: 'input + bench', note: 'evdev state machine, 4.3 MiB idle' },
 ] as const
 
 export const shots = [
