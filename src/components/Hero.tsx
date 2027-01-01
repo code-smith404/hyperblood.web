@@ -156,7 +156,7 @@ export function Hero() {
           {(
             [
               ['code', 'Policy in Blood', 'layout · focus · workspaces'],
-              ['layers', 'Native rewrite', 'wl_shm · SCM_RIGHTS landed'],
+              ['layers', 'Native rewrite', 'wl_shm · xdg_shell landed'],
               ['layout', '9 workspaces', 'SUPER + 1…9'],
               ['x11', 'XWayland', 'X11 windows tile and maximize'],
             ] as const

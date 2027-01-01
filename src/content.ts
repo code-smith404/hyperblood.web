@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '68 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '78 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -147,14 +147,14 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '05',
     title: 'Core protocols',
-    text: 'wl_display, wl_registry, wl_compositor, wl_surface and wl_shm pools/buffers work; xdg_shell and layer_shell are next.',
-    state: 'active',
+    text: 'wl_display, wl_compositor, wl_surface, wl_shm, wl_output/seat, xdg_shell and layer_shell all answered in Blood.',
+    state: 'done',
   },
   {
     n: '06',
     title: 'Backend + renderer',
-    text: 'DRM/KMS, GBM/EGL, damage tracking and frame callbacks, with a headless + pixman path.',
-    state: 'next',
+    text: 'Headless software output, blit and frame callbacks work and are pixel-tested; DRM/KMS and GBM/EGL wait on hardware.',
+    state: 'active',
   },
   {
     n: '07',
@@ -183,27 +183,28 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '1,252', label: 'lines of Blood in native/' },
-  { value: '24', label: 'native unit tests' },
+  { value: '2,732', label: 'lines of Blood in native/' },
+  { value: '34', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
-  { value: '4 / 10', label: 'phases complete' },
+  { value: '5 / 10', label: 'phases complete' },
 ] as const
 
 export const nativeFacts = [
   'No wlroots, libwayland-server, bridge.c or Lua in the target design',
-  'SCM_RIGHTS descriptors, control-message validation and wl_shm pools handled in Blood',
-  'One real client over a real socket in the test suite: registry, surface, sync, shm, two clients at once',
-  'Honest about what is missing: no renderer or input yet, so nothing paints on screen',
+  'SCM_RIGHTS transport, wl_shm pools and mapping, xdg_shell and layer_shell handled in Blood',
+  'Committed shm buffers are composited and checked pixel-for-pixel in a PPM snapshot',
+  'Honest about what is missing: no DRM/KMS device, no input backend and no window rules yet',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 24 unit tests · lint · build · raw-wire socket client`
+# check · 34 unit tests · lint · build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
   { date: 'transport', note: 'recvmsg/sendmsg + SCM_RIGHTS' },
   { date: 'poll loop', note: '16 clients, non-blocking reads' },
-  { date: 'wl_shm', note: 'pools, buffers, resize, fd ownership' },
+  { date: 'wl_shm + render', note: 'mapped pools, composite, PPM snapshot' },
+  { date: 'shells', note: 'xdg_shell toplevels and layer-shell bar' },
 ] as const
 
 export const shots = [
