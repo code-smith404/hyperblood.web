@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '112 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '124 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -165,13 +165,13 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '08',
     title: 'Desktop components',
-    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input. Tiling is shared: windows from every client sit in one strip and re-configure as the set changes.',
+    text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input. Tiling is shared: windows from every client sit in one strip and re-configure as the set changes. Config bindings drive the window actions too: gaps, exec-once, spawn, close, quit, focus/swap, fullscreen, float, workspace and reload.',
     state: 'done',
   },
   {
     n: '09',
     title: 'Remove wlroots, Lua and bridge.c',
-    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. wlroots and bridge.c stay until the native server matches a real session: XWayland, exec-once and the full bind action table, xkb layout/options, multi-output, window rules and the wider client protocol surface.',
+    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. The native server now parses the same syntax itself with evdev key codes: gaps, repeat and layout settings, exec-once commands and bind = mods, key, action for spawn, close, quit, focus/swap, fullscreen, float, workspace, movetoworkspace and reload, with spawned children reaped via waitpid. wlroots and bridge.c stay until the native server matches a real session: XWayland, applying xkb layout/options and repeat settings, multi-output, window rules and the wider client protocol surface.',
     state: 'active',
   },
   {
@@ -183,8 +183,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '5,909', label: 'lines of Blood in native/' },
-  { value: '68', label: 'native unit tests' },
+  { value: '7,378', label: 'lines of Blood in native/' },
+  { value: '80', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '7 / 10', label: 'phases complete' },
 ] as const
@@ -200,11 +200,12 @@ export const nativeFacts = [
   'wl_keyboard.keymap carries the us keymap in an SCM_RIGHTS memfd, and focus moves between clients with pointer/keyboard enter and leave',
   'Windows of every connected client share one tiling strip, ordered by acceptance and creation so columns never shuffle',
   'A pure session state machine switches workspaces on Super+1..9, filters the launcher as you type and hit-tests bar pills and launcher rows',
-  'Honest about what is missing: no /dev/dri or /dev/input here to run KMS input on hardware (the KMS probe and the device loop are tested through ABI checks and a FIFO), GBM/EGL, automatic device discovery, window rules',
+  'The native config parser mirrors the legacy syntax with evdev key codes: gaps, exec-once, reload and bindings for spawn, close, quit, focus/swap, fullscreen, float and workspaces, with fork/execve children reaped via waitpid',
+  'Honest about what is missing: no /dev/dri or /dev/input here to run KMS input on hardware (the KMS probe and the device loop are tested through ABI checks and a FIFO), GBM/EGL, automatic device discovery, applied xkb layout/options and repeat settings, window rules',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 68 unit tests · lint · release build · raw-wire socket client`
+# check · 80 unit tests · lint · release build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -219,6 +220,7 @@ export const nativeMilestone = [
   { date: 'keymap + focus', note: 'wl_keyboard.keymap fd, enter/leave, cross-client strip' },
   { date: 'evdev device loop', note: 'watched node or FIFO, key/motion/button/axis routed' },
   { date: 'KMS + tuning', note: 'byte-built ioctl structs, dumb scanout, 295 frames/s' },
+  { date: 'config + binds', note: 'native parser, exec-once, spawn/close/quit, gaps, workspaces' },
 ] as const
 
 export const shots = [
