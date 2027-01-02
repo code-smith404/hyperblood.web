@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '104 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '112 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -153,40 +153,40 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '06',
     title: 'Backend + renderer',
-    text: 'Headless software output, blit and frame callbacks work and are pixel-tested; DRM/KMS and GBM/EGL wait on hardware.',
+    text: 'Headless software output, blit and frame callbacks are pixel-tested. A software KMS backend builds the kernel ioctl structs byte by byte, probes resources/connector/encoder, picks the preferred or largest mode, maps a dumb XRGB8888 buffer, sets the CRTC and page-flips every commit; a missing card falls back to the headless canvas. Hardware runs, GBM/EGL acceleration and damage tracking are still open.',
     state: 'active',
   },
   {
     n: '07',
     title: 'Input',
-    text: 'evdev decoding, held keys, Shift/Ctrl/Alt/Super, Caps Lock and pointer motion are unit-tested in Blood; the seat sends the us keymap over a memfd and moves pointer/keyboard focus between clients with enter and leave, and a replayed evdev stream drives the desktop. Routing keys from a device still waits on /dev/input.',
-    state: 'active',
+    text: 'evdev records are decoded in Blood and watcher-routed: an optional sixth argument names an input node or FIFO, the poll loop reads 24-byte records and sends wl_pointer motion/button/axis/frame plus wl_keyboard key/modifiers (Caps Lock locked mask included) to the focused client. The seat sends the us keymap over a memfd and moves pointer/keyboard focus with enter and leave; a FIFO smoke test and a replayed script drive it. Automatic /dev/input discovery and a real device run are still open.',
+    state: 'done',
   },
   {
     n: '08',
     title: 'Desktop components',
     text: 'Bar with workspace pills, title and clock, a filtered launcher, notifications and screenshot regions, drawn from a built-in bitmap font and pixel-checked. A session state machine handles Super+1..9 workspaces, typing to filter, arrows, Enter, Escape and clicks on pills and rows, driven headless by replayed input. Tiling is shared: windows from every client sit in one strip and re-configure as the set changes.',
-    state: 'active',
+    state: 'done',
   },
   {
     n: '09',
     title: 'Remove wlroots, Lua and bridge.c',
-    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. wlroots and bridge.c leave once the native server replaces the backend and input.',
+    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. wlroots and bridge.c stay until the native server matches a real session: XWayland, exec-once and the full bind action table, xkb layout/options, multi-output, window rules and the wider client protocol surface.',
     state: 'active',
   },
   {
     n: '10',
     title: 'Benchmarks and tuning',
-    text: 'Headless benchmark: 4.3 MiB idle RSS (baseline 11.8), 0.00% idle CPU and 141 full 1280×720 frames/s; hardware paths and tuning still open.',
+    text: 'Headless benchmark and software-path tuning done: release build plus blitting straight from the mapped shm pool took 1280×720 commits from 127 to 295 per second and one client\'s peak RSS from 11.4 to 7.7 MiB, with 4.3 MiB idle RSS (baseline 11.8) and 0.00% idle CPU. Hardware paths stay unmeasured.',
     state: 'active',
   },
 ]
 
 export const nativeStats = [
-  { value: '5,043', label: 'lines of Blood in native/' },
-  { value: '60', label: 'native unit tests' },
+  { value: '5,909', label: 'lines of Blood in native/' },
+  { value: '68', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
-  { value: '5 / 10', label: 'phases complete' },
+  { value: '7 / 10', label: 'phases complete' },
 ] as const
 
 export const nativeFacts = [
@@ -200,11 +200,11 @@ export const nativeFacts = [
   'wl_keyboard.keymap carries the us keymap in an SCM_RIGHTS memfd, and focus moves between clients with pointer/keyboard enter and leave',
   'Windows of every connected client share one tiling strip, ordered by acceptance and creation so columns never shuffle',
   'A pure session state machine switches workspaces on Super+1..9, filters the launcher as you type and hit-tests bar pills and launcher rows',
-  'Honest about what is missing: no DRM/KMS device, no /dev/input device loop (input is replayed), keys not yet routed from a real device, no window rules yet',
+  'Honest about what is missing: no /dev/dri or /dev/input here to run KMS input on hardware (the KMS probe and the device loop are tested through ABI checks and a FIFO), GBM/EGL, automatic device discovery, window rules',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 60 unit tests · lint · build · raw-wire socket client`
+# check · 68 unit tests · lint · release build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -217,6 +217,8 @@ export const nativeMilestone = [
   { date: 'session + seat', note: 'workspaces, launcher filter, clicks, pointer/keyboard focus' },
   { date: 'exclusive zones', note: 'reserved edges + toplevel re-tiling' },
   { date: 'keymap + focus', note: 'wl_keyboard.keymap fd, enter/leave, cross-client strip' },
+  { date: 'evdev device loop', note: 'watched node or FIFO, key/motion/button/axis routed' },
+  { date: 'KMS + tuning', note: 'byte-built ioctl structs, dumb scanout, 295 frames/s' },
 ] as const
 
 export const shots = [
