@@ -70,7 +70,7 @@ export function GitHubCta() {
               </div>
 
               <ul className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10.5px] text-dim">
-                {['C bridge', 'Blood policy', 'wlroots 0.15', 'native/', '124 tests'].map((fact, i) => (
+                {['C bridge', 'Blood policy', 'wlroots 0.15', 'native/', '131 tests'].map((fact, i) => (
                   <li key={fact} className="inline-flex items-center gap-3">
                     {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-[#3f3f46]" />}
                     {fact}

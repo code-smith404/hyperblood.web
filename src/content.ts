@@ -51,7 +51,7 @@ export const navLinks = [
   { label: 'Comments', href: '#comments' },
 ] as const
 
-export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '124 blood tests'] as const
+export const heroFacts = ['Blood', 'wlroots 0.15 today', 'XWayland', '131 blood tests'] as const
 
 export const features: { icon: IconName; file: string; title: string; text: string }[] = [
   {
@@ -171,7 +171,7 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
   {
     n: '09',
     title: 'Remove wlroots, Lua and bridge.c',
-    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. The native server now parses the same syntax itself with evdev key codes: gaps, repeat and layout settings, exec-once commands and bind = mods, key, action for spawn, close, quit, focus/swap, fullscreen, float, workspace, movetoworkspace and reload, with spawned children reaped via waitpid. wlroots and bridge.c stay until the native server matches a real session: XWayland, applying xkb layout/options and repeat settings, multi-output, window rules and the wider client protocol surface.',
+    text: 'Lua 5.4 is gone from the compositor, bridge, build and defaults: config.lua is no longer read and the plain config is parsed in Blood. The native server parses the same syntax itself with evdev key codes: gaps, repeat and layout settings, exec-once commands and bind = mods, key, action for spawn, close, quit, focus/swap, fullscreen, float, workspace, movetoworkspace and reload, with spawned children reaped via waitpid. A pure-Blood Lua subset (luaconf.blood, no liblua) runs legacy config.lua scripts — comments, locals, for loops, tostring, .., os.getenv, tables, bind, exec_once — compiling them to the same lines; xkb layout/variant/options now build the keymap sent to keyboards and are resent on reload, and kb_repeat is applied with EVIOCSREP. wlroots and bridge.c stay until the native server matches a real session: XWayland, multi-output, window rules and the wider client protocol surface.',
     state: 'active',
   },
   {
@@ -183,8 +183,8 @@ export const nativePhases: { n: string; title: string; text: string; state: Phas
 ]
 
 export const nativeStats = [
-  { value: '7,378', label: 'lines of Blood in native/' },
-  { value: '80', label: 'native unit tests' },
+  { value: '8,178', label: 'lines of Blood in native/' },
+  { value: '87', label: 'native unit tests' },
   { value: '0', label: 'lint findings' },
   { value: '7 / 10', label: 'phases complete' },
 ] as const
@@ -201,11 +201,12 @@ export const nativeFacts = [
   'Windows of every connected client share one tiling strip, ordered by acceptance and creation so columns never shuffle',
   'A pure session state machine switches workspaces on Super+1..9, filters the launcher as you type and hit-tests bar pills and launcher rows',
   'The native config parser mirrors the legacy syntax with evdev key codes: gaps, exec-once, reload and bindings for spawn, close, quit, focus/swap, fullscreen, float and workspaces, with fork/execve children reaped via waitpid',
-  'Honest about what is missing: no /dev/dri or /dev/input here to run KMS input on hardware (the KMS probe and the device loop are tested through ABI checks and a FIFO), GBM/EGL, automatic device discovery, applied xkb layout/options and repeat settings, window rules',
+  'A pure-Blood Lua subset runs legacy config.lua scripts with no liblua, and the configured xkb layout/variant/options build the keymap (resent on reload) while kb_repeat is applied with EVIOCSREP',
+  'Honest about what is missing: no /dev/dri or /dev/input here to run KMS input on hardware (the KMS probe and the device loop are tested through ABI checks and a FIFO), GBM/EGL, automatic device discovery, window rules',
 ] as const
 
 export const nativeTestBlock = `cd native && sh test/run.sh
-# check · 80 unit tests · lint · release build · raw-wire socket client`
+# check · 87 unit tests · lint · release build · raw-wire socket client`
 
 export const nativeMilestone = [
   { date: 'wire codec', note: 'framing and object table' },
@@ -221,6 +222,7 @@ export const nativeMilestone = [
   { date: 'evdev device loop', note: 'watched node or FIFO, key/motion/button/axis routed' },
   { date: 'KMS + tuning', note: 'byte-built ioctl structs, dumb scanout, 295 frames/s' },
   { date: 'config + binds', note: 'native parser, exec-once, spawn/close/quit, gaps, workspaces' },
+  { date: 'lua + keymap', note: 'pure-Blood config.lua subset, layout/variant/options, reload' },
 ] as const
 
 export const shots = [
@@ -516,8 +518,8 @@ export const configNotes: { title: string; text: string }[] = [
     text: 'Unknown or malformed lines are skipped and counted without dropping the rest of the file. A missing or unreadable file keeps the current settings on reload, and a first start with no file uses the built-in defaults.',
   },
   {
-    title: 'Lua config is gone',
-    text: 'Lua 5.4 was removed in native migration phase 9, so config.lua is no longer read. Rename it to config and write plain key = value lines; the parser lives in config.blood.',
+    title: 'Lua config still works',
+    text: 'Lua 5.4 itself was removed, but a pure-Blood Lua subset parses config.lua scripts again: comments, local, numeric for loops, tostring, .., os.getenv, kb_repeat tables, bind (both forms), exec_once and the config globals. Point HYPRBLOOD_CONFIG or the config argument at a .lua file, or write the same keys as plain key = value lines.',
   },
 ]
 
